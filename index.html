@@ -19,7 +19,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Google+Sans+Flex:wght@100..900&family=Caveat:wght@500&display=swap" rel="stylesheet" />
   <!-- Computer Modern (the LaTeX font) for the academic section -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/aaaakshat/cm-web-fonts@latest/fonts.css" />
 
@@ -66,75 +66,45 @@
   <main id="main">
 
     <!-- ========== HERO ========== -->
-    <section class="hero">
-      <canvas id="hexrain" aria-hidden="true"></canvas>
-      <div class="container hero__grid">
+    <section class="hero" id="home">
+      <h1 class="sr-only">Ritesh Tiwari, software engineer in Mumbai</h1>
+      <div class="hero__bg" aria-hidden="true"></div>
 
-        <div class="hero__text" data-speed="0.18">
-          <p class="hero__boot mono">[&nbsp;&nbsp;&nbsp;0.000000] boot: loading <span class="accent">ritesh.ko</span> … <span class="ok">ok</span></p>
-          <h1 class="hero__name">Ritesh Tiwari</h1>
-          <p class="hero__role mono">
-            <span class="kw">systems</span> <span class="op">|</span>
-            <span class="kw">backend</span> <span class="op">|</span>
-            <span class="kw">agentic&nbsp;ai</span>
-          </p>
-          <p class="hero__lead">
-            I write software close to the metal and behind the API:
-            a Type-2 hypervisor on AMD SVM, a Kafka-backed monitoring platform,
-            and agents that reason over research papers. C++ and Rust by heart,
-            Python and FastAPI for shipping.
-          </p>
+      <figure class="hero__photo" data-speed="-0.06">
+        <img src="assets/img/hero.jpg" alt="Ritesh Tiwari standing outside on the grass, arms crossed" width="2276" height="1280" />
+      </figure>
+      <div class="hero__shade" aria-hidden="true"></div>
 
-          <div class="hero__cta">
-            <a class="btn btn--primary" href="#projects"><span class="mono">./</span>view_projects</a>
-            <a class="btn" href="https://github.com/monarch-69" target="_blank" rel="noopener">
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-              github
-            </a>
-            <a class="btn" href="https://www.linkedin.com/in/ritesh-tiwari-67871124a/" target="_blank" rel="noopener">
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 1.15C0 .52.52 0 1.17 0h13.66C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.17 1.15H1.17C.52 16 0 15.48 0 14.85zm4.94 12.23V6.17H2.53v7.21zM3.74 5.18c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.35-1.25s-1.36.54-1.36 1.25c0 .7.52 1.25 1.33 1.25zm4.93 8.2V9.35c0-.21.02-.43.08-.58.17-.43.57-.88 1.23-.88.87 0 1.21.66 1.21 1.63v3.86h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.3 0-1.86.72-2.18 1.21v.03h-.02l.02-.03V6.17H6.26c.03.68 0 7.21 0 7.21z"/></svg>
-              linkedin
-            </a>
-            <!-- Put your resume PDF at assets/Ritesh_Tiwari_Resume.pdf -->
-            <a class="btn" href="assets/Ritesh_Tiwari_Resume.pdf" target="_blank" rel="noopener">resume.pdf</a>
-          </div>
-
-          <div class="terminal" aria-label="Terminal intro">
-            <div class="terminal__bar">
-              <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
-              <span class="terminal__title">bash · 80×24</span>
-            </div>
-            <pre class="terminal__body" id="term"><noscript>$ whoami
-ritesh tiwari · software engineer · mumbai, in</noscript></pre>
-          </div>
+      <div class="container hero__ui">
+        <div class="hero__meta mono">
+          <span>Portfolio :: 2026</span>
+          <span>Mumbai :: India</span>
+        </div>
+        <div class="hero__status mono">
+          <span><span class="pulse" aria-hidden="true"></span>open to work</span>
+          <span class="muted">remote :: anywhere in India</span>
         </div>
 
-        <figure class="photo" data-speed="-0.12" data-tilt>
-          <div class="photo__hex mono" aria-hidden="true">
-            <span class="addr">00000000</span> ffd8 ffe0 0010 4a46 4946 0001 <span class="ascii">|......JFIF..|</span>
-          </div>
-          <div class="photo__frame">
-            <span class="corner corner--tl"></span><span class="corner corner--tr"></span>
-            <span class="corner corner--bl"></span><span class="corner corner--br"></span>
-            <!-- Drop your photo at assets/img/profile.jpg (square, ~800x800 works best) -->
-            <img src="assets/img/profile.jpg" alt="Photo of Ritesh Tiwari" id="profile-img" width="800" height="800" />
-            <div class="photo__fallback mono" aria-hidden="true">
-              <pre>
- ██████╗ ████████╗
- ██╔══██╗╚══██╔══╝
- ██████╔╝   ██║
- ██╔══██╗   ██║
- ██║  ██║   ██║
- ╚═╝  ╚═╝   ╚═╝</pre>
-              <span>add assets/img/profile.jpg</span>
-            </div>
-          </div>
-          <figcaption class="mono">
-            <span class="muted">$ file</span> profile.jpg<br />
-            <span class="muted">profile.jpg:</span> JPEG image data, JFIF standard 1.01
-          </figcaption>
-        </figure>
+        <p class="hero__tag hero__tag--l">Software engineer<span aria-hidden="true">★</span></p>
+        <p class="hero__tag hero__tag--r">Systems · Backend · Agentic AI<span aria-hidden="true">★</span></p>
 
+        <p class="hero__grass">
+          Finally I touched some grass!<br />Have you?
+          <svg class="hero__grass-arrow" viewBox="0 0 120 70" aria-hidden="true"><path d="M4 8 C 40 4, 78 18, 104 54" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M92 50 L105 56 L106 42" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </p>
+
+        <div class="hero__id">
+          <span class="hero__label mono">software engineer</span>
+          <p class="hero__name">Ritesh Tiwari</p>
+          <p class="hero__bio mono">I build hypervisors, data pipelines and agents.</p>
+        </div>
+
+        <nav class="hero__links" aria-label="Links">
+          <a href="https://github.com/monarch-69" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+          <a href="https://www.linkedin.com/in/ritesh-tiwari-67871124a/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 1.15C0 .52.52 0 1.17 0h13.66C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.17 1.15H1.17C.52 16 0 15.48 0 14.85zm4.94 12.23V6.17H2.53v7.21zM3.74 5.18c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.35-1.25s-1.36.54-1.36 1.25c0 .7.52 1.25 1.33 1.25zm4.93 8.2V9.35c0-.21.02-.43.08-.58.17-.43.57-.88 1.23-.88.87 0 1.21.66 1.21 1.63v3.86h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.3 0-1.86.72-2.18 1.21v.03h-.02l.02-.03V6.17H6.26c.03.68 0 7.21 0 7.21z"/></svg></a>
+          <a href="assets/Ritesh_Tiwari_Resume.pdf" target="_blank" rel="noopener" aria-label="Resume (PDF)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z M14 3v5h5 M10 13h6 M10 17h6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          <a href="#contact" aria-label="Contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></a>
+        </nav>
       </div>
     </section>
 
@@ -165,26 +135,62 @@ ritesh tiwari · software engineer · mumbai, in</noscript></pre>
             </p>
           </div>
 
-          <div class="code reveal" aria-label="Skills as a C++ struct">
-            <div class="code__bar mono"><span>engineer.hpp</span><span class="muted">C++17</span></div>
-<pre class="code__body"><code><span class="c">// compiled with -O2 -Wall -Werror</span>
-<span class="k">struct</span> <span class="t">Engineer</span> {
-  <span class="t">std::string_view</span> name  = <span class="s">"Ritesh Tiwari"</span>;
-  <span class="t">std::string_view</span> base  = <span class="s">"Mumbai, IN"</span>;
-
-  <span class="t">std::array</span> langs   = { <span class="s">"C++"</span>, <span class="s">"C"</span>, <span class="s">"Rust"</span>,
-                        <span class="s">"Python"</span>, <span class="s">"TypeScript"</span>, <span class="s">"x86-64 asm"</span> };
-  <span class="t">std::array</span> systems = { <span class="s">"Linux"</span>, <span class="s">"procfs / syscalls"</span>,
-                        <span class="s">"AMD SVM"</span>, <span class="s">"Windows kernel drivers"</span>,
-                        <span class="s">"multithreading"</span> };
-  <span class="t">std::array</span> backend = { <span class="s">"FastAPI"</span>, <span class="s">"Kafka"</span>, <span class="s">"PostgreSQL"</span>,
-                        <span class="s">"Docker"</span>, <span class="s">"AWS"</span>, <span class="s">"REST / SSE"</span> };
-  <span class="t">std::array</span> ai      = { <span class="s">"LangGraph"</span>, <span class="s">"LangChain"</span>, <span class="s">"RAG"</span>,
-                        <span class="s">"ChromaDB"</span>, <span class="s">"Ollama"</span>, <span class="s">"LLM evaluation"</span> };
-
-  [[<span class="k">nodiscard</span>]] <span class="k">bool</span> <span class="f">open_to_work</span>() <span class="k">const noexcept</span> { <span class="k">return</span> <span class="n">true</span>; }
-};</code></pre>
-          </div>
+          <figure class="die reveal" aria-label="Skills, drawn as a CPU die">
+            <div class="die__pkg">
+              <span class="pins pins--t" aria-hidden="true"></span><span class="pins pins--b" aria-hidden="true"></span>
+              <span class="pins pins--l" aria-hidden="true"></span><span class="pins pins--r" aria-hidden="true"></span>
+              <div class="die__chip">
+                <section class="blk blk--sys" style="grid-area:c0" tabindex="0">
+                  <header class="blk__head mono"><span class="blk__unit">CORE 0</span><span class="blk__led" aria-hidden="true"></span></header>
+                  <h3 class="blk__title">C++ · C</h3>
+                  <ul class="blk__skills mono"><li>C++17/20</li><li>C</li><li>GTest</li><li>Qt</li></ul>
+                </section>
+                <section class="blk blk--sys" style="grid-area:c1" tabindex="0">
+                  <header class="blk__head mono"><span class="blk__unit">CORE 1</span><span class="blk__led" aria-hidden="true"></span></header>
+                  <h3 class="blk__title">Rust</h3>
+                  <ul class="blk__skills mono"><li>Rust</li><li>Cargo</li></ul>
+                </section>
+                <section class="blk blk--be" style="grid-area:c2" tabindex="0">
+                  <header class="blk__head mono"><span class="blk__unit">CORE 2</span><span class="blk__led" aria-hidden="true"></span></header>
+                  <h3 class="blk__title">Python</h3>
+                  <ul class="blk__skills mono"><li>Python</li><li>pytest</li><li>async I/O</li></ul>
+                </section>
+                <section class="blk blk--be" style="grid-area:c3" tabindex="0">
+                  <header class="blk__head mono"><span class="blk__unit">CORE 3</span><span class="blk__led" aria-hidden="true"></span></header>
+                  <h3 class="blk__title">TypeScript</h3>
+                  <ul class="blk__skills mono"><li>TypeScript</li><li>React</li></ul>
+                </section>
+                <section class="blk blk--ai" style="grid-area:npu" tabindex="0">
+                  <header class="blk__head mono"><span class="blk__unit">NPU</span><span class="blk__led" aria-hidden="true"></span></header>
+                  <h3 class="blk__title">Agentic AI</h3>
+                  <ul class="blk__skills mono"><li>LangGraph</li><li>LangChain</li><li>RAG</li><li>ChromaDB</li><li>Ollama</li><li>LLM evals</li></ul>
+                </section>
+                <section class="blk blk--be" style="grid-area:io" tabindex="0">
+                  <header class="blk__head mono"><span class="blk__unit">I/O CTRL</span><span class="blk__led" aria-hidden="true"></span></header>
+                  <h3 class="blk__title">Backend</h3>
+                  <ul class="blk__skills mono"><li>FastAPI</li><li>REST · SSE</li><li>Kafka</li><li>PostgreSQL</li></ul>
+                </section>
+                <section class="blk blk--sys" style="grid-area:krn" tabindex="0">
+                  <header class="blk__head mono"><span class="blk__unit">KERNEL</span><span class="blk__led" aria-hidden="true"></span></header>
+                  <h3 class="blk__title">Systems</h3>
+                  <ul class="blk__skills mono"><li>Linux</li><li>procfs · syscalls</li><li>AMD SVM</li><li>Windows drivers (WDK)</li><li>multithreading</li><li>x86-64 asm</li></ul>
+                </section>
+                <section class="blk blk--sys" style="grid-area:dbg" tabindex="0">
+                  <header class="blk__head mono"><span class="blk__unit">DBG</span><span class="blk__led" aria-hidden="true"></span></header>
+                  <h3 class="blk__title">Debug</h3>
+                  <ul class="blk__skills mono"><li>WinDbg</li></ul>
+                </section>
+                <section class="blk blk--be" style="grid-area:phy" tabindex="0">
+                  <header class="blk__head mono"><span class="blk__unit">PHY</span><span class="blk__led" aria-hidden="true"></span></header>
+                  <h3 class="blk__title">Infra & tools</h3>
+                  <ul class="blk__skills mono"><li>Docker</li><li>AWS</li><li>Git</li><li>Bash</li></ul>
+                </section>
+              </div>
+              <span class="die__etch mono" aria-hidden="true">RT-2025 · MUMBAI · REV A</span>
+              <span class="die__notch" aria-hidden="true"></span>
+            </div>
+            <figcaption class="die__cap mono"><span class="muted">$</span> lscpu --skills <span class="muted">// die shot, not to scale. hover a block</span></figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -273,172 +279,175 @@ ritesh tiwari · software engineer · mumbai, in</noscript></pre>
       </div>
     </section>
 
-    <!-- ========== PROJECTS ========== -->
-    <section class="section" id="projects">
-      <span class="watermark mono" data-speed="-0.25" aria-hidden="true">0x03</span>
-      <div class="container">
-        <h2 class="section__title"><span class="addr">0x03</span> projects <span class="rule"></span></h2>
+    <!-- ========== PROJECTS ("now playing" stage) ========== -->
+    <section class="section section--stage" id="projects">
+      <div class="stage">
+        <div class="stage__pin">
+          <div class="stage__bg" aria-hidden="true"><span class="stage__ghost mono"></span></div>
 
-        <div class="filters mono" role="tablist" aria-label="Filter projects">
-          <span class="muted">$ ls ~/projects --filter=</span>
-          <button class="filter is-active" data-filter="all">all</button>
-          <button class="filter" data-filter="systems">systems</button>
-          <button class="filter" data-filter="backend">backend</button>
-          <button class="filter" data-filter="ai">ai</button>
+          <div class="container stage__head">
+            <h2 class="section__title"><span class="addr">0x03</span> projects <span class="rule"></span></h2>
+            <div class="factions mono" role="group" aria-label="Filter projects by faction">
+              <span class="muted factions__label">choose your faction:</span>
+              <button class="faction is-active" data-filter="all" type="button"><span class="faction__name">all factions</span></button>
+              <button class="faction faction--legion" data-filter="legion" type="button" title="Fights close to the metal."><span class="fcrest"><svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2 37 8v14c0 11-7.5 18.5-17 22C10.5 40.5 3 33 3 22V8z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M11 17l9 9 9-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/><path d="M11 25l9 9 9-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" opacity=".55"/><circle cx="9" cy="10" r="1.4" fill="currentColor"/><circle cx="31" cy="10" r="1.4" fill="currentColor"/></svg></span><span class="faction__name">Legion of the Kernel</span></button>
+              <button class="faction faction--heralds" data-filter="heralds" type="button" title="Carries every message."><span class="fcrest"><svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2 37 8v14c0 11-7.5 18.5-17 22C10.5 40.5 3 33 3 22V8z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 16c4-3 7 3 11 0s7 3 11 0" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 23c4-3 7 3 11 0s7 3 11 0" fill="none" stroke="currentColor" stroke-width="2.2" opacity=".75"/><path d="M9 30c4-3 7 3 11 0s7 3 11 0" fill="none" stroke="currentColor" stroke-width="2.2" opacity=".45"/></svg></span><span class="faction__name">Heralds of the Wire</span></button>
+              <button class="faction faction--dynasty" data-filter="dynasty" type="button" title="Thinks, plans, calls tools."><span class="fcrest"><svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2 37 8v14c0 11-7.5 18.5-17 22C10.5 40.5 3 33 3 22V8z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 28V17l5 5 5-8 5 8 5-5v11z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="10" cy="17" r="1.8" fill="currentColor"/><circle cx="20" cy="14" r="1.8" fill="currentColor"/><circle cx="30" cy="17" r="1.8" fill="currentColor"/><path d="M12 33h16" stroke="currentColor" stroke-width="2.2"/></svg></span><span class="faction__name">Dynasty of Agents</span></button>
+            </div>
+          </div>
+
+          <div class="track" tabindex="-1">
+            <div class="track__line" aria-hidden="true"><span class="track__fill"></span></div>
+
+          <article class="pcard" data-faction="legion" data-tags="legion" data-name="TypeTwo-Core">
+            <header class="pcard__top">
+              <div class="pcard__intro">
+                <h3 class="pcard__headline"><a class="pname" href="https://github.com/monarch-69/TypeTwo-Core" target="_blank" rel="noopener" aria-label="TypeTwo-Core on GitHub (opens in a new tab)"><span class="pname__text">TypeTwo-Core</span><span class="pname__icon" aria-hidden="true">↗</span></a> is a Type-2 hypervisor for Windows,</h3>
+                <p class="pcard__headline2">built from scratch on AMD SVM.</p>
+              </div>
+              <div class="pcard__role">
+                <p class="pcard__role1">C++ · C · x86-64 asm</p>
+                <p class="pcard__role2 mono"><span class="pcard__crest"><svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2 37 8v14c0 11-7.5 18.5-17 22C10.5 40.5 3 33 3 22V8z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M11 17l9 9 9-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/><path d="M11 25l9 9 9-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" opacity=".55"/><circle cx="9" cy="10" r="1.4" fill="currentColor"/><circle cx="31" cy="10" r="1.4" fill="currentColor"/></svg></span>Legion of the Kernel <span class="badge badge--stable mono">stable</span></p>
+              </div>
+            </header>
+            <div class="pcard__stack">
+              <svg class="iso" viewBox="0 0 1000 440" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g class="lay" data-depth="0.35"><g class="slab" style="--i:0;--dy:0px"><polygon class="f-l" points="392.0,336.0 500.0,390.0 500.0,406.0 392.0,352.0"/><polygon class="f-r" points="608.0,336.0 500.0,390.0 500.0,406.0 608.0,352.0"/><polygon class="f-t" points="500.0,282.0 608.0,336.0 500.0,390.0 392.0,336.0"/><g class="seams"><line x1="428.0" y1="318.0" x2="536.0" y2="372.0"/><line x1="428.0" y1="354.0" x2="536.0" y2="300.0"/><line x1="428.0" y1="354.0" x2="428.0" y2="370.0"/><line x1="536.0" y1="372.0" x2="536.0" y2="388.0"/><line x1="464.0" y1="300.0" x2="572.0" y2="354.0"/><line x1="464.0" y1="372.0" x2="572.0" y2="318.0"/><line x1="464.0" y1="372.0" x2="464.0" y2="388.0"/><line x1="572.0" y1="354.0" x2="572.0" y2="370.0"/></g></g><g class="callout" style="--i:0"><path class="lead" pathLength="1" d="M446.0 337.0 L330 322.0 L90 322.0"/><circle class="dot" cx="446.0" cy="337.0" r="3.2"/><text class="c-title" x="330" y="286.0" text-anchor="end">HARDWARE</text><text class="c-desc" x="330" y="302.0" text-anchor="end">AMD-V (SVM)</text><text class="c-desc c-desc--2" x="330" y="317.0" text-anchor="end">the CPU’s virtualization extensions</text></g></g><g class="lay" data-depth="0.51"><g class="slab" style="--i:1;--dy:42px"><polygon class="f-l" points="392.0,274.0 500.0,328.0 500.0,344.0 392.0,290.0"/><polygon class="f-r" points="608.0,274.0 500.0,328.0 500.0,344.0 608.0,290.0"/><polygon class="f-t" points="500.0,220.0 608.0,274.0 500.0,328.0 392.0,274.0"/><g class="seams"><line x1="428.0" y1="256.0" x2="536.0" y2="310.0"/><line x1="428.0" y1="292.0" x2="536.0" y2="238.0"/><line x1="428.0" y1="292.0" x2="428.0" y2="308.0"/><line x1="536.0" y1="310.0" x2="536.0" y2="326.0"/><line x1="464.0" y1="238.0" x2="572.0" y2="292.0"/><line x1="464.0" y1="310.0" x2="572.0" y2="256.0"/><line x1="464.0" y1="310.0" x2="464.0" y2="326.0"/><line x1="572.0" y1="292.0" x2="572.0" y2="308.0"/></g></g><g class="callout" style="--i:1"><path class="lead" pathLength="1" d="M554.0 275.0 L670 260.0 L910 260.0"/><circle class="dot" cx="554.0" cy="275.0" r="3.2"/><text class="c-title" x="670" y="224.0" text-anchor="start">VMCB</text><text class="c-desc" x="670" y="240.0" text-anchor="start">C + x86-64 assembly</text><text class="c-desc c-desc--2" x="670" y="255.0" text-anchor="start">guest state, intercepts, VMRUN</text></g></g><g class="lay" data-depth="0.68"><g class="slab" style="--i:2;--dy:84px"><polygon class="f-l" points="392.0,212.0 500.0,266.0 500.0,282.0 392.0,228.0"/><polygon class="f-r" points="608.0,212.0 500.0,266.0 500.0,282.0 608.0,228.0"/><polygon class="f-t" points="500.0,158.0 608.0,212.0 500.0,266.0 392.0,212.0"/><g class="seams"><line x1="428.0" y1="194.0" x2="536.0" y2="248.0"/><line x1="428.0" y1="230.0" x2="536.0" y2="176.0"/><line x1="428.0" y1="230.0" x2="428.0" y2="246.0"/><line x1="536.0" y1="248.0" x2="536.0" y2="264.0"/><line x1="464.0" y1="176.0" x2="572.0" y2="230.0"/><line x1="464.0" y1="248.0" x2="572.0" y2="194.0"/><line x1="464.0" y1="248.0" x2="464.0" y2="264.0"/><line x1="572.0" y1="230.0" x2="572.0" y2="246.0"/></g></g><g class="callout" style="--i:2"><path class="lead" pathLength="1" d="M446.0 213.0 L330 198.0 L90 198.0"/><circle class="dot" cx="446.0" cy="213.0" r="3.2"/><text class="c-title" x="330" y="162.0" text-anchor="end">KERNEL DRIVER</text><text class="c-desc" x="330" y="178.0" text-anchor="end">C++ · WDK</text><text class="c-desc c-desc--2" x="330" y="193.0" text-anchor="end">traps guest instructions, handles VM exits</text></g></g><g class="lay" data-depth="0.84"><g class="slab" style="--i:3;--dy:126px"><polygon class="f-l" points="392.0,150.0 500.0,204.0 500.0,220.0 392.0,166.0"/><polygon class="f-r" points="608.0,150.0 500.0,204.0 500.0,220.0 608.0,166.0"/><polygon class="f-t" points="500.0,96.0 608.0,150.0 500.0,204.0 392.0,150.0"/><g class="seams"><line x1="428.0" y1="132.0" x2="536.0" y2="186.0"/><line x1="428.0" y1="168.0" x2="536.0" y2="114.0"/><line x1="428.0" y1="168.0" x2="428.0" y2="184.0"/><line x1="536.0" y1="186.0" x2="536.0" y2="202.0"/><line x1="464.0" y1="114.0" x2="572.0" y2="168.0"/><line x1="464.0" y1="186.0" x2="572.0" y2="132.0"/><line x1="464.0" y1="186.0" x2="464.0" y2="202.0"/><line x1="572.0" y1="168.0" x2="572.0" y2="184.0"/></g></g><g class="callout" style="--i:3"><path class="lead" pathLength="1" d="M554.0 151.0 L670 136.0 L910 136.0"/><circle class="dot" cx="554.0" cy="151.0" r="3.2"/><text class="c-title" x="670" y="100.0" text-anchor="start">IOCTL</text><text class="c-desc" x="670" y="116.0" text-anchor="start">user ⇄ kernel interface</text><text class="c-desc c-desc--2" x="670" y="131.0" text-anchor="start">how user mode talks to the driver</text></g></g><g class="lay" data-depth="1.00"><g class="slab" style="--i:4;--dy:168px"><polygon class="f-l" points="392.0,88.0 500.0,142.0 500.0,158.0 392.0,104.0"/><polygon class="f-r" points="608.0,88.0 500.0,142.0 500.0,158.0 608.0,104.0"/><polygon class="f-t" points="500.0,34.0 608.0,88.0 500.0,142.0 392.0,88.0"/><g class="seams"><line x1="428.0" y1="70.0" x2="536.0" y2="124.0"/><line x1="428.0" y1="106.0" x2="536.0" y2="52.0"/><line x1="428.0" y1="106.0" x2="428.0" y2="122.0"/><line x1="536.0" y1="124.0" x2="536.0" y2="140.0"/><line x1="464.0" y1="52.0" x2="572.0" y2="106.0"/><line x1="464.0" y1="124.0" x2="572.0" y2="70.0"/><line x1="464.0" y1="124.0" x2="464.0" y2="140.0"/><line x1="572.0" y1="106.0" x2="572.0" y2="122.0"/></g></g><g class="callout" style="--i:4"><path class="lead" pathLength="1" d="M446.0 89.0 L330 74.0 L90 74.0"/><circle class="dot" cx="446.0" cy="89.0" r="3.2"/><text class="c-title" x="330" y="38.0" text-anchor="end">USER MODE</text><text class="c-desc" x="330" y="54.0" text-anchor="end">control program</text><text class="c-desc c-desc--2" x="330" y="69.0" text-anchor="end">drives the hypervisor from user mode</text></g></g></svg>
+              <p class="pcard__layers-head mono">bottom → top</p><ol class="pcard__layers"><li><strong>Hardware</strong> AMD-V (SVM) · the CPU’s virtualization extensions</li><li><strong>VMCB</strong> C + x86-64 assembly · guest state, intercepts, VMRUN</li><li><strong>Kernel Driver</strong> C++ · WDK · traps guest instructions, handles VM exits</li><li><strong>IOCTL</strong> user ⇄ kernel interface · how user mode talks to the driver</li><li><strong>User Mode</strong> control program · drives the hypervisor from user mode</li></ol>
+            </div>
+            <footer class="pcard__bottom">
+              <p class="pcard__now mono"><span class="pcard__sq" aria-hidden="true"></span>currently: stable · debugged with WinDbg</p>
+              <span class="pcard__no mono">01</span>
+              <a class="pcard__btn" href="https://github.com/monarch-69/TypeTwo-Core" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+            </footer>
+          </article>
+          <article class="pcard" data-faction="heralds" data-tags="heralds legion" data-name="TheMonitor">
+            <header class="pcard__top">
+              <div class="pcard__intro">
+                <h3 class="pcard__headline"><a class="pname" href="https://github.com/monarch-69/TheMonitor" target="_blank" rel="noopener" aria-label="TheMonitor on GitHub (opens in a new tab)"><span class="pname__text">TheMonitor</span><span class="pname__icon" aria-hidden="true">↗</span></a> watches a fleet of Linux servers,</h3>
+                <p class="pcard__headline2">with a main server and a single ingestion server.</p>
+              </div>
+              <div class="pcard__role">
+                <p class="pcard__role1">C++17 · Python · Kafka · React</p>
+                <p class="pcard__role2 mono"><span class="pcard__crest"><svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2 37 8v14c0 11-7.5 18.5-17 22C10.5 40.5 3 33 3 22V8z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 16c4-3 7 3 11 0s7 3 11 0" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 23c4-3 7 3 11 0s7 3 11 0" fill="none" stroke="currentColor" stroke-width="2.2" opacity=".75"/><path d="M9 30c4-3 7 3 11 0s7 3 11 0" fill="none" stroke="currentColor" stroke-width="2.2" opacity=".45"/></svg></span>Heralds of the Wire <span class="badge badge--stable mono">stable</span></p>
+              </div>
+            </header>
+            <div class="pcard__stack">
+              <svg class="iso" viewBox="0 0 1000 440" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g class="lay" data-depth="0.35"><g class="slab" style="--i:0;--dy:0px"><polygon class="f-l" points="392.0,352.0 500.0,406.0 500.0,422.0 392.0,368.0"/><polygon class="f-r" points="608.0,352.0 500.0,406.0 500.0,422.0 608.0,368.0"/><polygon class="f-t" points="500.0,298.0 608.0,352.0 500.0,406.0 392.0,352.0"/><g class="seams"><line x1="428.0" y1="334.0" x2="536.0" y2="388.0"/><line x1="428.0" y1="370.0" x2="536.0" y2="316.0"/><line x1="428.0" y1="370.0" x2="428.0" y2="386.0"/><line x1="536.0" y1="388.0" x2="536.0" y2="404.0"/><line x1="464.0" y1="316.0" x2="572.0" y2="370.0"/><line x1="464.0" y1="388.0" x2="572.0" y2="334.0"/><line x1="464.0" y1="388.0" x2="464.0" y2="404.0"/><line x1="572.0" y1="370.0" x2="572.0" y2="386.0"/></g></g><g class="callout" style="--i:0"><path class="lead" pathLength="1" d="M446.0 353.0 L330 338.0 L90 338.0"/><circle class="dot" cx="446.0" cy="353.0" r="3.2"/><text class="c-title" x="330" y="302.0" text-anchor="end">LINUX</text><text class="c-desc" x="330" y="318.0" text-anchor="end">/proc/stat · /proc/meminfo</text><text class="c-desc c-desc--2" x="330" y="333.0" text-anchor="end">CPU and memory, read via syscalls</text></g></g><g class="lay" data-depth="0.48"><g class="slab" style="--i:1;--dy:36px"><polygon class="f-l" points="392.0,296.0 500.0,350.0 500.0,366.0 392.0,312.0"/><polygon class="f-r" points="608.0,296.0 500.0,350.0 500.0,366.0 608.0,312.0"/><polygon class="f-t" points="500.0,242.0 608.0,296.0 500.0,350.0 392.0,296.0"/><g class="seams"><line x1="428.0" y1="278.0" x2="536.0" y2="332.0"/><line x1="428.0" y1="314.0" x2="536.0" y2="260.0"/><line x1="428.0" y1="314.0" x2="428.0" y2="330.0"/><line x1="536.0" y1="332.0" x2="536.0" y2="348.0"/><line x1="464.0" y1="260.0" x2="572.0" y2="314.0"/><line x1="464.0" y1="332.0" x2="572.0" y2="278.0"/><line x1="464.0" y1="332.0" x2="464.0" y2="348.0"/><line x1="572.0" y1="314.0" x2="572.0" y2="330.0"/></g></g><g class="callout" style="--i:1"><path class="lead" pathLength="1" d="M554.0 297.0 L670 282.0 L910 282.0"/><circle class="dot" cx="554.0" cy="297.0" r="3.2"/><text class="c-title" x="670" y="246.0" text-anchor="start">AGENT</text><text class="c-desc" x="670" y="262.0" text-anchor="start">C++17 · libcurl</text><text class="c-desc c-desc--2" x="670" y="277.0" text-anchor="start">ships telemetry over HTTP</text></g></g><g class="lay" data-depth="0.61"><g class="slab" style="--i:2;--dy:72px"><polygon class="f-l" points="392.0,240.0 500.0,294.0 500.0,310.0 392.0,256.0"/><polygon class="f-r" points="608.0,240.0 500.0,294.0 500.0,310.0 608.0,256.0"/><polygon class="f-t" points="500.0,186.0 608.0,240.0 500.0,294.0 392.0,240.0"/><g class="seams"><line x1="428.0" y1="222.0" x2="536.0" y2="276.0"/><line x1="428.0" y1="258.0" x2="536.0" y2="204.0"/><line x1="428.0" y1="258.0" x2="428.0" y2="274.0"/><line x1="536.0" y1="276.0" x2="536.0" y2="292.0"/><line x1="464.0" y1="204.0" x2="572.0" y2="258.0"/><line x1="464.0" y1="276.0" x2="572.0" y2="222.0"/><line x1="464.0" y1="276.0" x2="464.0" y2="292.0"/><line x1="572.0" y1="258.0" x2="572.0" y2="274.0"/></g></g><g class="callout" style="--i:2"><path class="lead" pathLength="1" d="M446.0 241.0 L330 226.0 L90 226.0"/><circle class="dot" cx="446.0" cy="241.0" r="3.2"/><text class="c-title" x="330" y="190.0" text-anchor="end">INGESTION SERVER</text><text class="c-desc" x="330" y="206.0" text-anchor="end">FastAPI</text><text class="c-desc c-desc--2" x="330" y="221.0" text-anchor="end">ingestion, DB writes, spike checks</text></g></g><g class="lay" data-depth="0.74"><g class="slab" style="--i:3;--dy:108px"><polygon class="f-l" points="392.0,184.0 500.0,238.0 500.0,254.0 392.0,200.0"/><polygon class="f-r" points="608.0,184.0 500.0,238.0 500.0,254.0 608.0,200.0"/><polygon class="f-t" points="500.0,130.0 608.0,184.0 500.0,238.0 392.0,184.0"/><g class="seams"><line x1="428.0" y1="166.0" x2="536.0" y2="220.0"/><line x1="428.0" y1="202.0" x2="536.0" y2="148.0"/><line x1="428.0" y1="202.0" x2="428.0" y2="218.0"/><line x1="536.0" y1="220.0" x2="536.0" y2="236.0"/><line x1="464.0" y1="148.0" x2="572.0" y2="202.0"/><line x1="464.0" y1="220.0" x2="572.0" y2="166.0"/><line x1="464.0" y1="220.0" x2="464.0" y2="236.0"/><line x1="572.0" y1="202.0" x2="572.0" y2="218.0"/></g></g><g class="callout" style="--i:3"><path class="lead" pathLength="1" d="M554.0 185.0 L670 170.0 L910 170.0"/><circle class="dot" cx="554.0" cy="185.0" r="3.2"/><text class="c-title" x="670" y="134.0" text-anchor="start">EVENT PIPELINE</text><text class="c-desc" x="670" y="150.0" text-anchor="start">Kafka → PostgreSQL</text><text class="c-desc c-desc--2" x="670" y="165.0" text-anchor="start">consumer groups, idempotent producer</text></g></g><g class="lay" data-depth="0.87"><g class="slab" style="--i:4;--dy:144px"><polygon class="f-l" points="392.0,128.0 500.0,182.0 500.0,198.0 392.0,144.0"/><polygon class="f-r" points="608.0,128.0 500.0,182.0 500.0,198.0 608.0,144.0"/><polygon class="f-t" points="500.0,74.0 608.0,128.0 500.0,182.0 392.0,128.0"/><g class="seams"><line x1="428.0" y1="110.0" x2="536.0" y2="164.0"/><line x1="428.0" y1="146.0" x2="536.0" y2="92.0"/><line x1="428.0" y1="146.0" x2="428.0" y2="162.0"/><line x1="536.0" y1="164.0" x2="536.0" y2="180.0"/><line x1="464.0" y1="92.0" x2="572.0" y2="146.0"/><line x1="464.0" y1="164.0" x2="572.0" y2="110.0"/><line x1="464.0" y1="164.0" x2="464.0" y2="180.0"/><line x1="572.0" y1="146.0" x2="572.0" y2="162.0"/></g></g><g class="callout" style="--i:4"><path class="lead" pathLength="1" d="M446.0 129.0 L330 114.0 L90 114.0"/><circle class="dot" cx="446.0" cy="129.0" r="3.2"/><text class="c-title" x="330" y="78.0" text-anchor="end">MAIN SERVER</text><text class="c-desc" x="330" y="94.0" text-anchor="end">FastAPI · multithreaded</text><text class="c-desc c-desc--2" x="330" y="109.0" text-anchor="end">auth (Argon2id, Ed25519), control, queries</text></g></g><g class="lay" data-depth="1.00"><g class="slab" style="--i:5;--dy:180px"><polygon class="f-l" points="392.0,72.0 500.0,126.0 500.0,142.0 392.0,88.0"/><polygon class="f-r" points="608.0,72.0 500.0,126.0 500.0,142.0 608.0,88.0"/><polygon class="f-t" points="500.0,18.0 608.0,72.0 500.0,126.0 392.0,72.0"/><g class="seams"><line x1="428.0" y1="54.0" x2="536.0" y2="108.0"/><line x1="428.0" y1="90.0" x2="536.0" y2="36.0"/><line x1="428.0" y1="90.0" x2="428.0" y2="106.0"/><line x1="536.0" y1="108.0" x2="536.0" y2="124.0"/><line x1="464.0" y1="36.0" x2="572.0" y2="90.0"/><line x1="464.0" y1="108.0" x2="572.0" y2="54.0"/><line x1="464.0" y1="108.0" x2="464.0" y2="124.0"/><line x1="572.0" y1="90.0" x2="572.0" y2="106.0"/></g></g><g class="callout" style="--i:5"><path class="lead" pathLength="1" d="M554.0 73.0 L670 58.0 L910 58.0"/><circle class="dot" cx="554.0" cy="73.0" r="3.2"/><text class="c-title" x="670" y="22.0" text-anchor="start">DASHBOARD</text><text class="c-desc" x="670" y="38.0" text-anchor="start">React + TypeScript</text><text class="c-desc c-desc--2" x="670" y="53.0" text-anchor="start">live telemetry for every server</text></g></g></svg>
+              <p class="pcard__layers-head mono">bottom → top</p><ol class="pcard__layers"><li><strong>Linux</strong> /proc/stat · /proc/meminfo · CPU and memory, read via syscalls</li><li><strong>Agent</strong> C++17 · libcurl · ships telemetry over HTTP</li><li><strong>Ingestion Server</strong> FastAPI · ingestion, DB writes, spike checks</li><li><strong>Event Pipeline</strong> Kafka → PostgreSQL · consumer groups, idempotent producer</li><li><strong>Main Server</strong> FastAPI · multithreaded · auth (Argon2id, Ed25519), control, queries</li><li><strong>Dashboard</strong> React + TypeScript · live telemetry for every server</li></ol>
+            </div>
+            <footer class="pcard__bottom">
+              <p class="pcard__now mono"><span class="pcard__sq" aria-hidden="true"></span>currently: stable · idempotent Kafka producer, retries never duplicate data</p>
+              <span class="pcard__no mono">02</span>
+              <a class="pcard__btn" href="https://github.com/monarch-69/TheMonitor" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+            </footer>
+          </article>
+          <article class="pcard" data-faction="dynasty" data-tags="dynasty heralds" data-name="Scholar">
+            <header class="pcard__top">
+              <div class="pcard__intro">
+                <h3 class="pcard__headline"><a class="pname" href="https://github.com/monarch-69/Scholar" target="_blank" rel="noopener" aria-label="Scholar on GitHub (opens in a new tab)"><span class="pname__text">Scholar</span><span class="pname__icon" aria-hidden="true">↗</span></a> reads research papers for you,</h3>
+                <p class="pcard__headline2">and answers with citations to the exact passages.</p>
+              </div>
+              <div class="pcard__role">
+                <p class="pcard__role1">Python · LangGraph · FastAPI · React</p>
+                <p class="pcard__role2 mono"><span class="pcard__crest"><svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2 37 8v14c0 11-7.5 18.5-17 22C10.5 40.5 3 33 3 22V8z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 28V17l5 5 5-8 5 8 5-5v11z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="10" cy="17" r="1.8" fill="currentColor"/><circle cx="20" cy="14" r="1.8" fill="currentColor"/><circle cx="30" cy="17" r="1.8" fill="currentColor"/><path d="M12 33h16" stroke="currentColor" stroke-width="2.2"/></svg></span>Dynasty of Agents <span class="badge badge--stable mono">stable</span></p>
+              </div>
+            </header>
+            <div class="pcard__stack">
+              <svg class="iso" viewBox="0 0 1000 440" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g class="lay" data-depth="0.35"><g class="slab" style="--i:0;--dy:0px"><polygon class="f-l" points="392.0,352.0 500.0,406.0 500.0,422.0 392.0,368.0"/><polygon class="f-r" points="608.0,352.0 500.0,406.0 500.0,422.0 608.0,368.0"/><polygon class="f-t" points="500.0,298.0 608.0,352.0 500.0,406.0 392.0,352.0"/><g class="seams"><line x1="428.0" y1="334.0" x2="536.0" y2="388.0"/><line x1="428.0" y1="370.0" x2="536.0" y2="316.0"/><line x1="428.0" y1="370.0" x2="428.0" y2="386.0"/><line x1="536.0" y1="388.0" x2="536.0" y2="404.0"/><line x1="464.0" y1="316.0" x2="572.0" y2="370.0"/><line x1="464.0" y1="388.0" x2="572.0" y2="334.0"/><line x1="464.0" y1="388.0" x2="464.0" y2="404.0"/><line x1="572.0" y1="370.0" x2="572.0" y2="386.0"/></g></g><g class="callout" style="--i:0"><path class="lead" pathLength="1" d="M446.0 353.0 L330 338.0 L90 338.0"/><circle class="dot" cx="446.0" cy="353.0" r="3.2"/><text class="c-title" x="330" y="302.0" text-anchor="end">PAPERS</text><text class="c-desc" x="330" y="318.0" text-anchor="end">PDF upload</text><text class="c-desc c-desc--2" x="330" y="333.0" text-anchor="end">never blocks: embedding is a background job</text></g></g><g class="lay" data-depth="0.48"><g class="slab" style="--i:1;--dy:36px"><polygon class="f-l" points="392.0,296.0 500.0,350.0 500.0,366.0 392.0,312.0"/><polygon class="f-r" points="608.0,296.0 500.0,350.0 500.0,366.0 608.0,312.0"/><polygon class="f-t" points="500.0,242.0 608.0,296.0 500.0,350.0 392.0,296.0"/><g class="seams"><line x1="428.0" y1="278.0" x2="536.0" y2="332.0"/><line x1="428.0" y1="314.0" x2="536.0" y2="260.0"/><line x1="428.0" y1="314.0" x2="428.0" y2="330.0"/><line x1="536.0" y1="332.0" x2="536.0" y2="348.0"/><line x1="464.0" y1="260.0" x2="572.0" y2="314.0"/><line x1="464.0" y1="332.0" x2="572.0" y2="278.0"/><line x1="464.0" y1="332.0" x2="464.0" y2="348.0"/><line x1="572.0" y1="314.0" x2="572.0" y2="330.0"/></g></g><g class="callout" style="--i:1"><path class="lead" pathLength="1" d="M554.0 297.0 L670 282.0 L910 282.0"/><circle class="dot" cx="554.0" cy="297.0" r="3.2"/><text class="c-title" x="670" y="246.0" text-anchor="start">EMBEDDINGS</text><text class="c-desc" x="670" y="262.0" text-anchor="start">Ollama</text><text class="c-desc c-desc--2" x="670" y="277.0" text-anchor="start">chunks and embeds each paper</text></g></g><g class="lay" data-depth="0.61"><g class="slab" style="--i:2;--dy:72px"><polygon class="f-l" points="392.0,240.0 500.0,294.0 500.0,310.0 392.0,256.0"/><polygon class="f-r" points="608.0,240.0 500.0,294.0 500.0,310.0 608.0,256.0"/><polygon class="f-t" points="500.0,186.0 608.0,240.0 500.0,294.0 392.0,240.0"/><g class="seams"><line x1="428.0" y1="222.0" x2="536.0" y2="276.0"/><line x1="428.0" y1="258.0" x2="536.0" y2="204.0"/><line x1="428.0" y1="258.0" x2="428.0" y2="274.0"/><line x1="536.0" y1="276.0" x2="536.0" y2="292.0"/><line x1="464.0" y1="204.0" x2="572.0" y2="258.0"/><line x1="464.0" y1="276.0" x2="572.0" y2="222.0"/><line x1="464.0" y1="276.0" x2="464.0" y2="292.0"/><line x1="572.0" y1="258.0" x2="572.0" y2="274.0"/></g></g><g class="callout" style="--i:2"><path class="lead" pathLength="1" d="M446.0 241.0 L330 226.0 L90 226.0"/><circle class="dot" cx="446.0" cy="241.0" r="3.2"/><text class="c-title" x="330" y="190.0" text-anchor="end">VECTOR STORE</text><text class="c-desc" x="330" y="206.0" text-anchor="end">ChromaDB</text><text class="c-desc c-desc--2" x="330" y="221.0" text-anchor="end">RAG retrieval + semantic cache</text></g></g><g class="lay" data-depth="0.74"><g class="slab" style="--i:3;--dy:108px"><polygon class="f-l" points="392.0,184.0 500.0,238.0 500.0,254.0 392.0,200.0"/><polygon class="f-r" points="608.0,184.0 500.0,238.0 500.0,254.0 608.0,200.0"/><polygon class="f-t" points="500.0,130.0 608.0,184.0 500.0,238.0 392.0,184.0"/><g class="seams"><line x1="428.0" y1="166.0" x2="536.0" y2="220.0"/><line x1="428.0" y1="202.0" x2="536.0" y2="148.0"/><line x1="428.0" y1="202.0" x2="428.0" y2="218.0"/><line x1="536.0" y1="220.0" x2="536.0" y2="236.0"/><line x1="464.0" y1="148.0" x2="572.0" y2="202.0"/><line x1="464.0" y1="220.0" x2="572.0" y2="166.0"/><line x1="464.0" y1="220.0" x2="464.0" y2="236.0"/><line x1="572.0" y1="202.0" x2="572.0" y2="218.0"/></g></g><g class="callout" style="--i:3"><path class="lead" pathLength="1" d="M554.0 185.0 L670 170.0 L910 170.0"/><circle class="dot" cx="554.0" cy="185.0" r="3.2"/><text class="c-title" x="670" y="134.0" text-anchor="start">AGENT</text><text class="c-desc" x="670" y="150.0" text-anchor="start">LangGraph ReAct</text><text class="c-desc c-desc--2" x="670" y="165.0" text-anchor="start">4 tools, capped at 5 tool calls</text></g></g><g class="lay" data-depth="0.87"><g class="slab" style="--i:4;--dy:144px"><polygon class="f-l" points="392.0,128.0 500.0,182.0 500.0,198.0 392.0,144.0"/><polygon class="f-r" points="608.0,128.0 500.0,182.0 500.0,198.0 608.0,144.0"/><polygon class="f-t" points="500.0,74.0 608.0,128.0 500.0,182.0 392.0,128.0"/><g class="seams"><line x1="428.0" y1="110.0" x2="536.0" y2="164.0"/><line x1="428.0" y1="146.0" x2="536.0" y2="92.0"/><line x1="428.0" y1="146.0" x2="428.0" y2="162.0"/><line x1="536.0" y1="164.0" x2="536.0" y2="180.0"/><line x1="464.0" y1="92.0" x2="572.0" y2="146.0"/><line x1="464.0" y1="164.0" x2="572.0" y2="110.0"/><line x1="464.0" y1="164.0" x2="464.0" y2="180.0"/><line x1="572.0" y1="146.0" x2="572.0" y2="162.0"/></g></g><g class="callout" style="--i:4"><path class="lead" pathLength="1" d="M446.0 129.0 L330 114.0 L90 114.0"/><circle class="dot" cx="446.0" cy="129.0" r="3.2"/><text class="c-title" x="330" y="78.0" text-anchor="end">API</text><text class="c-desc" x="330" y="94.0" text-anchor="end">FastAPI + PostgreSQL</text><text class="c-desc c-desc--2" x="330" y="109.0" text-anchor="end">streams every tool call over SSE</text></g></g><g class="lay" data-depth="1.00"><g class="slab" style="--i:5;--dy:180px"><polygon class="f-l" points="392.0,72.0 500.0,126.0 500.0,142.0 392.0,88.0"/><polygon class="f-r" points="608.0,72.0 500.0,126.0 500.0,142.0 608.0,88.0"/><polygon class="f-t" points="500.0,18.0 608.0,72.0 500.0,126.0 392.0,72.0"/><g class="seams"><line x1="428.0" y1="54.0" x2="536.0" y2="108.0"/><line x1="428.0" y1="90.0" x2="536.0" y2="36.0"/><line x1="428.0" y1="90.0" x2="428.0" y2="106.0"/><line x1="536.0" y1="108.0" x2="536.0" y2="124.0"/><line x1="464.0" y1="36.0" x2="572.0" y2="90.0"/><line x1="464.0" y1="108.0" x2="572.0" y2="54.0"/><line x1="464.0" y1="108.0" x2="464.0" y2="124.0"/><line x1="572.0" y1="90.0" x2="572.0" y2="106.0"/></g></g><g class="callout" style="--i:5"><path class="lead" pathLength="1" d="M554.0 73.0 L670 58.0 L910 58.0"/><circle class="dot" cx="554.0" cy="73.0" r="3.2"/><text class="c-title" x="670" y="22.0" text-anchor="start">UI</text><text class="c-desc" x="670" y="38.0" text-anchor="start">React + TypeScript</text><text class="c-desc c-desc--2" x="670" y="53.0" text-anchor="start">answers with cited passages</text></g></g></svg>
+              <p class="pcard__layers-head mono">bottom → top</p><ol class="pcard__layers"><li><strong>Papers</strong> PDF upload · never blocks: embedding is a background job</li><li><strong>Embeddings</strong> Ollama · chunks and embeds each paper</li><li><strong>Vector Store</strong> ChromaDB · RAG retrieval + semantic cache</li><li><strong>Agent</strong> LangGraph ReAct · 4 tools, capped at 5 tool calls</li><li><strong>API</strong> FastAPI + PostgreSQL · streams every tool call over SSE</li><li><strong>UI</strong> React + TypeScript · answers with cited passages</li></ol>
+            </div>
+            <footer class="pcard__bottom">
+              <p class="pcard__now mono"><span class="pcard__sq" aria-hidden="true"></span>currently: stable · unit-tested with pytest</p>
+              <span class="pcard__no mono">03</span>
+              <a class="pcard__btn" href="https://github.com/monarch-69/Scholar" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+            </footer>
+          </article>
+          <article class="pcard" data-faction="heralds" data-tags="heralds legion" data-name="C++ Web Framework">
+            <header class="pcard__top">
+              <div class="pcard__intro">
+                <h3 class="pcard__headline"><span class="pname pname--off"><span class="pname__text">C++ Web Framework</span></span> is a web framework written in C++.</h3>
+                <p class="pcard__headline2">Description coming soon.</p>
+              </div>
+              <div class="pcard__role">
+                <p class="pcard__role1">C++</p>
+                <p class="pcard__role2 mono"><span class="pcard__crest"><svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2 37 8v14c0 11-7.5 18.5-17 22C10.5 40.5 3 33 3 22V8z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 16c4-3 7 3 11 0s7 3 11 0" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9 23c4-3 7 3 11 0s7 3 11 0" fill="none" stroke="currentColor" stroke-width="2.2" opacity=".75"/><path d="M9 30c4-3 7 3 11 0s7 3 11 0" fill="none" stroke="currentColor" stroke-width="2.2" opacity=".45"/></svg></span>Heralds of the Wire <span class="badge badge--wip mono">wip</span></p>
+              </div>
+            </header>
+            <div class="pcard__stack">
+              <svg class="iso" viewBox="0 0 1000 440" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g class="lay" data-depth="0.35"><g class="slab slab--planned" style="--i:0;--dy:0px"><polygon class="f-l" points="392.0,274.0 500.0,328.0 500.0,344.0 392.0,290.0"/><polygon class="f-r" points="608.0,274.0 500.0,328.0 500.0,344.0 608.0,290.0"/><polygon class="f-t" points="500.0,220.0 608.0,274.0 500.0,328.0 392.0,274.0"/><g class="seams"><line x1="428.0" y1="256.0" x2="536.0" y2="310.0"/><line x1="428.0" y1="292.0" x2="536.0" y2="238.0"/><line x1="428.0" y1="292.0" x2="428.0" y2="308.0"/><line x1="536.0" y1="310.0" x2="536.0" y2="326.0"/><line x1="464.0" y1="238.0" x2="572.0" y2="292.0"/><line x1="464.0" y1="310.0" x2="572.0" y2="256.0"/><line x1="464.0" y1="310.0" x2="464.0" y2="326.0"/><line x1="572.0" y1="292.0" x2="572.0" y2="308.0"/></g></g></g><g class="lay" data-depth="0.68"><g class="slab slab--planned" style="--i:1;--dy:42px"><polygon class="f-l" points="392.0,212.0 500.0,266.0 500.0,282.0 392.0,228.0"/><polygon class="f-r" points="608.0,212.0 500.0,266.0 500.0,282.0 608.0,228.0"/><polygon class="f-t" points="500.0,158.0 608.0,212.0 500.0,266.0 392.0,212.0"/><g class="seams"><line x1="428.0" y1="194.0" x2="536.0" y2="248.0"/><line x1="428.0" y1="230.0" x2="536.0" y2="176.0"/><line x1="428.0" y1="230.0" x2="428.0" y2="246.0"/><line x1="536.0" y1="248.0" x2="536.0" y2="264.0"/><line x1="464.0" y1="176.0" x2="572.0" y2="230.0"/><line x1="464.0" y1="248.0" x2="572.0" y2="194.0"/><line x1="464.0" y1="248.0" x2="464.0" y2="264.0"/><line x1="572.0" y1="230.0" x2="572.0" y2="246.0"/></g></g></g><g class="lay" data-depth="1.00"><g class="slab slab--planned" style="--i:2;--dy:84px"><polygon class="f-l" points="392.0,150.0 500.0,204.0 500.0,220.0 392.0,166.0"/><polygon class="f-r" points="608.0,150.0 500.0,204.0 500.0,220.0 608.0,166.0"/><polygon class="f-t" points="500.0,96.0 608.0,150.0 500.0,204.0 392.0,150.0"/><g class="seams"><line x1="428.0" y1="132.0" x2="536.0" y2="186.0"/><line x1="428.0" y1="168.0" x2="536.0" y2="114.0"/><line x1="428.0" y1="168.0" x2="428.0" y2="184.0"/><line x1="536.0" y1="186.0" x2="536.0" y2="202.0"/><line x1="464.0" y1="114.0" x2="572.0" y2="168.0"/><line x1="464.0" y1="186.0" x2="572.0" y2="132.0"/><line x1="464.0" y1="186.0" x2="464.0" y2="202.0"/><line x1="572.0" y1="168.0" x2="572.0" y2="184.0"/></g></g></g><text class="c-soon" x="500" y="378" text-anchor="middle">breakdown coming soon</text></svg>
+              <p class="pcard__layers-soon mono">breakdown coming soon</p>
+            </div>
+            <footer class="pcard__bottom">
+              <p class="pcard__now mono"><span class="pcard__sq" aria-hidden="true"></span>currently: writing the description</p>
+              <span class="pcard__no mono">04</span>
+              <span class="pcard__btn pcard__btn--off">Repo coming soon</span>
+            </footer>
+          </article>
+          <article class="pcard" data-faction="legion" data-tags="legion" data-name="async-rt">
+            <header class="pcard__top">
+              <div class="pcard__intro">
+                <h3 class="pcard__headline"><span class="pname pname--off"><span class="pname__text">async-rt</span></span> is a tokio-style async runtime in C++,</h3>
+                <p class="pcard__headline2">built to learn concurrency from the ground up.</p>
+              </div>
+              <div class="pcard__role">
+                <p class="pcard__role1">C++20 · threads</p>
+                <p class="pcard__role2 mono"><span class="pcard__crest"><svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2 37 8v14c0 11-7.5 18.5-17 22C10.5 40.5 3 33 3 22V8z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M11 17l9 9 9-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/><path d="M11 25l9 9 9-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" opacity=".55"/><circle cx="9" cy="10" r="1.4" fill="currentColor"/><circle cx="31" cy="10" r="1.4" fill="currentColor"/></svg></span>Legion of the Kernel <span class="badge badge--wip mono">wip</span></p>
+              </div>
+            </header>
+            <div class="pcard__stack">
+              <svg class="iso" viewBox="0 0 1000 440" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g class="lay" data-depth="0.35"><g class="slab" style="--i:0;--dy:0px"><polygon class="f-l" points="392.0,305.0 500.0,359.0 500.0,375.0 392.0,321.0"/><polygon class="f-r" points="608.0,305.0 500.0,359.0 500.0,375.0 608.0,321.0"/><polygon class="f-t" points="500.0,251.0 608.0,305.0 500.0,359.0 392.0,305.0"/><g class="seams"><line x1="428.0" y1="287.0" x2="536.0" y2="341.0"/><line x1="428.0" y1="323.0" x2="536.0" y2="269.0"/><line x1="428.0" y1="323.0" x2="428.0" y2="339.0"/><line x1="536.0" y1="341.0" x2="536.0" y2="357.0"/><line x1="464.0" y1="269.0" x2="572.0" y2="323.0"/><line x1="464.0" y1="341.0" x2="572.0" y2="287.0"/><line x1="464.0" y1="341.0" x2="464.0" y2="357.0"/><line x1="572.0" y1="323.0" x2="572.0" y2="339.0"/></g></g><g class="callout" style="--i:0"><path class="lead" pathLength="1" d="M446.0 306.0 L330 291.0 L90 291.0"/><circle class="dot" cx="446.0" cy="306.0" r="3.2"/><text class="c-title" x="330" y="255.0" text-anchor="end">OS THREADS</text><text class="c-desc" x="330" y="271.0" text-anchor="end">worker threads</text><text class="c-desc c-desc--2" x="330" y="286.0" text-anchor="end">the ground everything runs on</text></g></g><g class="lay" data-depth="0.57"><g class="slab" style="--i:1;--dy:42px"><polygon class="f-l" points="392.0,243.0 500.0,297.0 500.0,313.0 392.0,259.0"/><polygon class="f-r" points="608.0,243.0 500.0,297.0 500.0,313.0 608.0,259.0"/><polygon class="f-t" points="500.0,189.0 608.0,243.0 500.0,297.0 392.0,243.0"/><g class="seams"><line x1="428.0" y1="225.0" x2="536.0" y2="279.0"/><line x1="428.0" y1="261.0" x2="536.0" y2="207.0"/><line x1="428.0" y1="261.0" x2="428.0" y2="277.0"/><line x1="536.0" y1="279.0" x2="536.0" y2="295.0"/><line x1="464.0" y1="207.0" x2="572.0" y2="261.0"/><line x1="464.0" y1="279.0" x2="572.0" y2="225.0"/><line x1="464.0" y1="279.0" x2="464.0" y2="295.0"/><line x1="572.0" y1="261.0" x2="572.0" y2="277.0"/></g></g><g class="callout" style="--i:1"><path class="lead" pathLength="1" d="M554.0 244.0 L670 229.0 L910 229.0"/><circle class="dot" cx="554.0" cy="244.0" r="3.2"/><text class="c-title" x="670" y="193.0" text-anchor="start">THREAD DELEGATOR</text><text class="c-desc" x="670" y="209.0" text-anchor="start">phase one</text><text class="c-desc c-desc--2" x="670" y="224.0" text-anchor="start">hands tasks to worker threads</text></g></g><g class="lay" data-depth="0.78"><g class="slab slab--planned" style="--i:2;--dy:84px"><polygon class="f-l" points="392.0,181.0 500.0,235.0 500.0,251.0 392.0,197.0"/><polygon class="f-r" points="608.0,181.0 500.0,235.0 500.0,251.0 608.0,197.0"/><polygon class="f-t" points="500.0,127.0 608.0,181.0 500.0,235.0 392.0,181.0"/><g class="seams"><line x1="428.0" y1="163.0" x2="536.0" y2="217.0"/><line x1="428.0" y1="199.0" x2="536.0" y2="145.0"/><line x1="428.0" y1="199.0" x2="428.0" y2="215.0"/><line x1="536.0" y1="217.0" x2="536.0" y2="233.0"/><line x1="464.0" y1="145.0" x2="572.0" y2="199.0"/><line x1="464.0" y1="217.0" x2="572.0" y2="163.0"/><line x1="464.0" y1="217.0" x2="464.0" y2="233.0"/><line x1="572.0" y1="199.0" x2="572.0" y2="215.0"/></g></g><g class="callout" style="--i:2"><path class="lead" pathLength="1" d="M446.0 182.0 L330 167.0 L90 167.0"/><circle class="dot" cx="446.0" cy="182.0" r="3.2"/><text class="c-title" x="330" y="131.0" text-anchor="end">SCHEDULER</text><text class="c-desc" x="330" y="147.0" text-anchor="end">next</text><text class="c-desc c-desc--2" x="330" y="162.0" text-anchor="end">decides what runs where</text></g></g><g class="lay" data-depth="1.00"><g class="slab slab--planned" style="--i:3;--dy:126px"><polygon class="f-l" points="392.0,119.0 500.0,173.0 500.0,189.0 392.0,135.0"/><polygon class="f-r" points="608.0,119.0 500.0,173.0 500.0,189.0 608.0,135.0"/><polygon class="f-t" points="500.0,65.0 608.0,119.0 500.0,173.0 392.0,119.0"/><g class="seams"><line x1="428.0" y1="101.0" x2="536.0" y2="155.0"/><line x1="428.0" y1="137.0" x2="536.0" y2="83.0"/><line x1="428.0" y1="137.0" x2="428.0" y2="153.0"/><line x1="536.0" y1="155.0" x2="536.0" y2="171.0"/><line x1="464.0" y1="83.0" x2="572.0" y2="137.0"/><line x1="464.0" y1="155.0" x2="572.0" y2="101.0"/><line x1="464.0" y1="155.0" x2="464.0" y2="171.0"/><line x1="572.0" y1="137.0" x2="572.0" y2="153.0"/></g></g><g class="callout" style="--i:3"><path class="lead" pathLength="1" d="M554.0 120.0 L670 105.0 L910 105.0"/><circle class="dot" cx="554.0" cy="120.0" r="3.2"/><text class="c-title" x="670" y="69.0" text-anchor="start">EXECUTOR</text><text class="c-desc" x="670" y="85.0" text-anchor="start">next</text><text class="c-desc c-desc--2" x="670" y="100.0" text-anchor="start">drives async tasks to completion</text></g></g></svg>
+              <p class="pcard__layers-head mono">bottom → top</p><ol class="pcard__layers"><li><strong>OS threads</strong> worker threads · the ground everything runs on</li><li><strong>Thread Delegator</strong> phase one · hands tasks to worker threads</li><li><strong>Scheduler</strong> next · decides what runs where (next)</li><li><strong>Executor</strong> next · drives async tasks to completion (next)</li></ol>
+            </div>
+            <footer class="pcard__bottom">
+              <p class="pcard__now mono"><span class="pcard__sq" aria-hidden="true"></span>currently: phase one, the thread delegator</p>
+              <span class="pcard__no mono">05</span>
+              <span class="pcard__btn pcard__btn--off">Repo coming soon</span>
+            </footer>
+          </article>
+          <article class="pcard" data-faction="dynasty" data-tags="dynasty heralds" data-name="job-alert-agent">
+            <header class="pcard__top">
+              <div class="pcard__intro">
+                <h3 class="pcard__headline"><span class="pname pname--off"><span class="pname__text">job-alert-agent</span></span> reads my job-alert emails,</h3>
+                <p class="pcard__headline2">and keeps only the jobs that fit.</p>
+              </div>
+              <div class="pcard__role">
+                <p class="pcard__role1">Python · Gemini · SQLite</p>
+                <p class="pcard__role2 mono"><span class="pcard__crest"><svg viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2 37 8v14c0 11-7.5 18.5-17 22C10.5 40.5 3 33 3 22V8z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 28V17l5 5 5-8 5 8 5-5v11z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="10" cy="17" r="1.8" fill="currentColor"/><circle cx="20" cy="14" r="1.8" fill="currentColor"/><circle cx="30" cy="17" r="1.8" fill="currentColor"/><path d="M12 33h16" stroke="currentColor" stroke-width="2.2"/></svg></span>Dynasty of Agents <span class="badge badge--done mono">complete</span></p>
+              </div>
+            </header>
+            <div class="pcard__stack">
+              <svg class="iso" viewBox="0 0 1000 440" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g class="lay" data-depth="0.35"><g class="slab" style="--i:0;--dy:0px"><polygon class="f-l" points="392.0,336.0 500.0,390.0 500.0,406.0 392.0,352.0"/><polygon class="f-r" points="608.0,336.0 500.0,390.0 500.0,406.0 608.0,352.0"/><polygon class="f-t" points="500.0,282.0 608.0,336.0 500.0,390.0 392.0,336.0"/><g class="seams"><line x1="428.0" y1="318.0" x2="536.0" y2="372.0"/><line x1="428.0" y1="354.0" x2="536.0" y2="300.0"/><line x1="428.0" y1="354.0" x2="428.0" y2="370.0"/><line x1="536.0" y1="372.0" x2="536.0" y2="388.0"/><line x1="464.0" y1="300.0" x2="572.0" y2="354.0"/><line x1="464.0" y1="372.0" x2="572.0" y2="318.0"/><line x1="464.0" y1="372.0" x2="464.0" y2="388.0"/><line x1="572.0" y1="354.0" x2="572.0" y2="370.0"/></g></g><g class="callout" style="--i:0"><path class="lead" pathLength="1" d="M446.0 337.0 L330 322.0 L90 322.0"/><circle class="dot" cx="446.0" cy="337.0" r="3.2"/><text class="c-title" x="330" y="286.0" text-anchor="end">INBOX</text><text class="c-desc" x="330" y="302.0" text-anchor="end">IMAP</text><text class="c-desc c-desc--2" x="330" y="317.0" text-anchor="end">reads job-alert emails</text></g></g><g class="lay" data-depth="0.51"><g class="slab" style="--i:1;--dy:42px"><polygon class="f-l" points="392.0,274.0 500.0,328.0 500.0,344.0 392.0,290.0"/><polygon class="f-r" points="608.0,274.0 500.0,328.0 500.0,344.0 608.0,290.0"/><polygon class="f-t" points="500.0,220.0 608.0,274.0 500.0,328.0 392.0,274.0"/><g class="seams"><line x1="428.0" y1="256.0" x2="536.0" y2="310.0"/><line x1="428.0" y1="292.0" x2="536.0" y2="238.0"/><line x1="428.0" y1="292.0" x2="428.0" y2="308.0"/><line x1="536.0" y1="310.0" x2="536.0" y2="326.0"/><line x1="464.0" y1="238.0" x2="572.0" y2="292.0"/><line x1="464.0" y1="310.0" x2="572.0" y2="256.0"/><line x1="464.0" y1="310.0" x2="464.0" y2="326.0"/><line x1="572.0" y1="292.0" x2="572.0" y2="308.0"/></g></g><g class="callout" style="--i:1"><path class="lead" pathLength="1" d="M554.0 275.0 L670 260.0 L910 260.0"/><circle class="dot" cx="554.0" cy="275.0" r="3.2"/><text class="c-title" x="670" y="224.0" text-anchor="start">FILTERS</text><text class="c-desc" x="670" y="240.0" text-anchor="start">rule-based</text><text class="c-desc c-desc--2" x="670" y="255.0" text-anchor="start">location, seniority, experience</text></g></g><g class="lay" data-depth="0.68"><g class="slab" style="--i:2;--dy:84px"><polygon class="f-l" points="392.0,212.0 500.0,266.0 500.0,282.0 392.0,228.0"/><polygon class="f-r" points="608.0,212.0 500.0,266.0 500.0,282.0 608.0,228.0"/><polygon class="f-t" points="500.0,158.0 608.0,212.0 500.0,266.0 392.0,212.0"/><g class="seams"><line x1="428.0" y1="194.0" x2="536.0" y2="248.0"/><line x1="428.0" y1="230.0" x2="536.0" y2="176.0"/><line x1="428.0" y1="230.0" x2="428.0" y2="246.0"/><line x1="536.0" y1="248.0" x2="536.0" y2="264.0"/><line x1="464.0" y1="176.0" x2="572.0" y2="230.0"/><line x1="464.0" y1="248.0" x2="572.0" y2="194.0"/><line x1="464.0" y1="248.0" x2="464.0" y2="264.0"/><line x1="572.0" y1="230.0" x2="572.0" y2="246.0"/></g></g><g class="callout" style="--i:2"><path class="lead" pathLength="1" d="M446.0 213.0 L330 198.0 L90 198.0"/><circle class="dot" cx="446.0" cy="213.0" r="3.2"/><text class="c-title" x="330" y="162.0" text-anchor="end">SCORING</text><text class="c-desc" x="330" y="178.0" text-anchor="end">Gemini API</text><text class="c-desc c-desc--2" x="330" y="193.0" text-anchor="end">fit score, keyword fallback</text></g></g><g class="lay" data-depth="0.84"><g class="slab" style="--i:3;--dy:126px"><polygon class="f-l" points="392.0,150.0 500.0,204.0 500.0,220.0 392.0,166.0"/><polygon class="f-r" points="608.0,150.0 500.0,204.0 500.0,220.0 608.0,166.0"/><polygon class="f-t" points="500.0,96.0 608.0,150.0 500.0,204.0 392.0,150.0"/><g class="seams"><line x1="428.0" y1="132.0" x2="536.0" y2="186.0"/><line x1="428.0" y1="168.0" x2="536.0" y2="114.0"/><line x1="428.0" y1="168.0" x2="428.0" y2="184.0"/><line x1="536.0" y1="186.0" x2="536.0" y2="202.0"/><line x1="464.0" y1="114.0" x2="572.0" y2="168.0"/><line x1="464.0" y1="186.0" x2="572.0" y2="132.0"/><line x1="464.0" y1="186.0" x2="464.0" y2="202.0"/><line x1="572.0" y1="168.0" x2="572.0" y2="184.0"/></g></g><g class="callout" style="--i:3"><path class="lead" pathLength="1" d="M554.0 151.0 L670 136.0 L910 136.0"/><circle class="dot" cx="554.0" cy="151.0" r="3.2"/><text class="c-title" x="670" y="100.0" text-anchor="start">STORE</text><text class="c-desc" x="670" y="116.0" text-anchor="start">SQLite</text><text class="c-desc c-desc--2" x="670" y="131.0" text-anchor="start">de-duplicates every job</text></g></g><g class="lay" data-depth="1.00"><g class="slab" style="--i:4;--dy:168px"><polygon class="f-l" points="392.0,88.0 500.0,142.0 500.0,158.0 392.0,104.0"/><polygon class="f-r" points="608.0,88.0 500.0,142.0 500.0,158.0 608.0,104.0"/><polygon class="f-t" points="500.0,34.0 608.0,88.0 500.0,142.0 392.0,88.0"/><g class="seams"><line x1="428.0" y1="70.0" x2="536.0" y2="124.0"/><line x1="428.0" y1="106.0" x2="536.0" y2="52.0"/><line x1="428.0" y1="106.0" x2="428.0" y2="122.0"/><line x1="536.0" y1="124.0" x2="536.0" y2="140.0"/><line x1="464.0" y1="52.0" x2="572.0" y2="106.0"/><line x1="464.0" y1="124.0" x2="572.0" y2="70.0"/><line x1="464.0" y1="124.0" x2="464.0" y2="140.0"/><line x1="572.0" y1="106.0" x2="572.0" y2="122.0"/></g></g><g class="callout" style="--i:4"><path class="lead" pathLength="1" d="M446.0 89.0 L330 74.0 L90 74.0"/><circle class="dot" cx="446.0" cy="89.0" r="3.2"/><text class="c-title" x="330" y="38.0" text-anchor="end">DASHBOARD</text><text class="c-desc" x="330" y="54.0" text-anchor="end">rich</text><text class="c-desc c-desc--2" x="330" y="69.0" text-anchor="end">live terminal view</text></g></g></svg>
+              <p class="pcard__layers-head mono">bottom → top</p><ol class="pcard__layers"><li><strong>Inbox</strong> IMAP · reads job-alert emails</li><li><strong>Filters</strong> rule-based · location, seniority, experience</li><li><strong>Scoring</strong> Gemini API · fit score, keyword fallback</li><li><strong>Store</strong> SQLite · de-duplicates every job</li><li><strong>Dashboard</strong> rich · live terminal view</li></ol>
+            </div>
+            <footer class="pcard__bottom">
+              <p class="pcard__now mono"><span class="pcard__sq" aria-hidden="true"></span>currently: complete · kept private, it won't be published to GitHub</p>
+              <span class="pcard__no mono">06</span>
+              <span class="pcard__btn pcard__btn--off">Private repo</span>
+            </footer>
+          </article>
+          </div>
+
+          <div class="container player" aria-label="Project player">
+            <div class="player__now">
+              <span class="player__crest" aria-hidden="true"></span>
+              <span class="player__text"><span class="player__name">TypeTwo-Core</span><span class="player__fac mono">Legion of the Kernel</span></span>
+            </div>
+            <div class="player__controls">
+              <button class="pbtn pbtn--prev" type="button" aria-label="Previous project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h2v12H3zM14 2v12L6 8z" fill="currentColor"/></svg></button>
+              <span class="player__count mono"><span class="player__i">01</span> / <span class="player__n">06</span></span>
+              <button class="pbtn pbtn--next" type="button" aria-label="Next project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2h2v12h-2zM2 2v12l8-6z" fill="currentColor"/></svg></button>
+            </div>
+            <div class="rail">
+              <span class="rail__bar" aria-hidden="true"><span class="rail__fill"></span></span>
+              <div class="rail__nodes"><button class="rail__node" type="button" data-i="0" aria-label="Go to TypeTwo-Core"><span class="rail__tip mono">TypeTwo-Core</span></button><button class="rail__node" type="button" data-i="1" aria-label="Go to TheMonitor"><span class="rail__tip mono">TheMonitor</span></button><button class="rail__node" type="button" data-i="2" aria-label="Go to Scholar"><span class="rail__tip mono">Scholar</span></button><button class="rail__node" type="button" data-i="3" aria-label="Go to C++ Web Framework"><span class="rail__tip mono">C++ Web Framework</span></button><button class="rail__node" type="button" data-i="4" aria-label="Go to async-rt"><span class="rail__tip mono">async-rt</span></button><button class="rail__node" type="button" data-i="5" aria-label="Go to job-alert-agent"><span class="rail__tip mono">job-alert-agent</span></button></div>
+            </div>
+          </div>
         </div>
-
-        <div class="ptl">
-          <div class="ptl__rail" aria-hidden="true"><span class="ptl__fill"></span></div>
-
-          <article class="prow" data-tags="systems">
-            <span class="prow__node" aria-hidden="true"></span>
-            <div class="prow__id">
-              <div class="prow__meta mono"><span class="prow__path">~/projects/<strong>TypeTwo-Core</strong></span><span class="badge badge--stable mono">stable</span></div>
-              <h3 class="prow__name">
-              <a class="pname" href="https://github.com/monarch-69/TypeTwo-Core" target="_blank" rel="noopener" aria-label="TypeTwo-Core on GitHub (opens in a new tab)">
-                <span class="pname__text">TypeTwo-Core</span><span class="pname__icon" aria-hidden="true">↗</span>
-                <span class="peek mono" aria-hidden="true"><span class="peek__text">$ open github.com/monarch-69/TypeTwo-Core</span></span>
-              </a>
-              </h3>
-              <p class="prow__sub">Type-2 hypervisor for Windows on AMD SVM</p>
-              <ul class="tags mono"><li>C++</li><li>C</li><li>x86-64 asm</li><li>WDK</li><li>AMD SVM</li></ul>
-              <p class="prow__kw mono"><span class="muted">// </span>VMCB · VMRUN · VM exits · instruction interception · kernel-mode driver · IOCTL</p>
-            </div>
-            <div class="prow__body">
-              <p class="prow__desc">A hypervisor for Windows that uses AMD's Secure Virtual Machine extensions to run a guest under its control. Written from scratch in C++, C and assembly.</p>
-              <ul class="prow__list">
-                <li>Sets up the VMCB and manages guest state across VM entry and exit.</li>
-                <li>Intercepts guest instructions and handles the resulting VM exits.</li>
-                <li>Runs as a Windows kernel-mode driver, controlled from user mode through IOCTL interfaces.</li>
-              </ul>
-              <div class="prow__diagram mono" aria-hidden="true"><pre>  user mode    │  ctl.exe ──IOCTL──┐
- ──────────────┼───────────────────▼──────────
-  kernel mode  │  driver.sys → VMRUN ⇄ #VMEXIT
- ──────────────┼──────────────────────────────
-  hardware     │  AMD-V (SVM) · VMCB</pre></div>
-            </div>
-          </article>
-
-          <article class="prow" data-tags="systems backend">
-            <span class="prow__node" aria-hidden="true"></span>
-            <div class="prow__id">
-              <div class="prow__meta mono"><span class="prow__path">~/projects/<strong>TheMonitor</strong></span><span class="badge badge--stable mono">stable</span></div>
-              <h3 class="prow__name">
-              <a class="pname" href="https://github.com/monarch-69/TheMonitor" target="_blank" rel="noopener" aria-label="TheMonitor on GitHub (opens in a new tab)">
-                <span class="pname__text">TheMonitor</span><span class="pname__icon" aria-hidden="true">↗</span>
-                <span class="peek mono" aria-hidden="true"><span class="peek__text">$ open github.com/monarch-69/TheMonitor</span></span>
-              </a>
-              </h3>
-              <p class="prow__sub">Distributed server monitoring suite</p>
-              <ul class="tags mono"><li>C++17</li><li>Python</li><li>FastAPI</li><li>Kafka</li><li>Docker</li><li>React + TS</li></ul>
-              <p class="prow__kw mono"><span class="muted">// </span>procfs · syscalls · libcurl · Kafka consumer groups · multithreading · Argon2id · Ed25519</p>
-            </div>
-            <div class="prow__body">
-              <p class="prow__desc">An open-source platform that collects live telemetry from many Linux servers and streams it through an event pipeline to a web dashboard.</p>
-              <ul class="prow__list">
-                <li>C++17 telemetry agent reads CPU and memory data from <code>/proc</code> via syscalls and ships it over HTTP with libcurl.</li>
-                <li>Moved ingestion from one Docker container per account to a Kafka event pipeline with consumer groups, so it scales with the number of servers.</li>
-                <li>Multithreaded FastAPI backend with Argon2id password hashing and Ed25519 challenge-response auth for agents.</li>
-                <li>React + TypeScript dashboard.</li>
-              </ul>
-              <div class="prow__diagram mono" aria-hidden="true"><pre> agent.cpp  ← /proc/stat, /proc/meminfo
-     │ libcurl
-     ▼
- FastAPI ──▶ Kafka ──▶ consumers ──▶ Postgres
-                                 └──▶ React UI</pre></div>
-            </div>
-          </article>
-
-          <article class="prow" data-tags="ai backend">
-            <span class="prow__node" aria-hidden="true"></span>
-            <div class="prow__id">
-              <div class="prow__meta mono"><span class="prow__path">~/projects/<strong>Scholar</strong></span><span class="badge badge--stable mono">stable</span></div>
-              <h3 class="prow__name">
-              <a class="pname" href="https://github.com/monarch-69/Scholar" target="_blank" rel="noopener" aria-label="Scholar on GitHub (opens in a new tab)">
-                <span class="pname__text">Scholar</span><span class="pname__icon" aria-hidden="true">↗</span>
-                <span class="peek mono" aria-hidden="true"><span class="peek__text">$ open github.com/monarch-69/Scholar</span></span>
-              </a>
-              </h3>
-              <p class="prow__sub">Agentic research-paper assistant</p>
-              <ul class="tags mono"><li>Python</li><li>LangGraph</li><li>ChromaDB</li><li>FastAPI</li><li>PostgreSQL</li><li>React + TS</li></ul>
-              <p class="prow__kw mono"><span class="muted">// </span>ReAct agent · tool calling · RAG · semantic cache · SSE streaming · cited answers</p>
-            </div>
-            <div class="prow__body">
-              <p class="prow__desc">Upload research papers as PDFs and ask questions. An agent searches the papers and answers with citations to the exact passages it used.</p>
-              <ul class="prow__list">
-                <li>LangGraph ReAct agent with tool calling.</li>
-                <li>RAG retrieval over ChromaDB, with a semantic cache for repeated questions.</li>
-                <li>FastAPI + PostgreSQL backend that streams answers over SSE to a React + TypeScript UI.</li>
-              </ul>
-              <div class="prow__diagram mono" aria-hidden="true"><pre> PDF ─▶ chunk + embed ─▶ ChromaDB
- question ─▶ ReAct agent ⇄ tools ─▶ answer + citations ─SSE─▶ UI</pre></div>
-            </div>
-          </article>
-
-          <article class="prow" data-tags="systems backend">
-            <span class="prow__node" aria-hidden="true"></span>
-            <div class="prow__id">
-              <div class="prow__meta mono"><span class="prow__path">~/projects/<strong>cpp-web-framework</strong></span><span class="badge badge--wip mono">wip</span></div>
-              <h3 class="prow__name">
-              <span class="pname pname--off" tabindex="0">
-                <span class="pname__text">C++ Web Framework</span><span class="pname__icon" aria-hidden="true">⊘</span>
-                <span class="peek mono"><span class="peek__text">// repo coming soon</span></span>
-              </span>
-              </h3>
-              <p class="prow__sub">A web framework written in C++</p>
-              <ul class="tags mono"><li>C++</li></ul>
-              <p class="prow__kw mono"><span class="muted">// </span>web framework · HTTP · C++</p>
-            </div>
-            <div class="prow__body">
-              <p class="prow__desc prow__desc--soon mono">description coming soon<span class="blink">_</span></p>
-            </div>
-          </article>
-
-          <article class="prow" data-tags="systems">
-            <span class="prow__node" aria-hidden="true"></span>
-            <div class="prow__id">
-              <div class="prow__meta mono"><span class="prow__path">~/projects/<strong>async-rt</strong></span><span class="badge badge--wip mono">wip</span></div>
-              <h3 class="prow__name">
-              <span class="pname pname--off" tabindex="0">
-                <span class="pname__text">async-rt</span><span class="pname__icon" aria-hidden="true">⊘</span>
-                <span class="peek mono"><span class="peek__text">// repo coming soon</span></span>
-              </span>
-              </h3>
-              <p class="prow__sub">Tokio-style async runtime in C++</p>
-              <ul class="tags mono"><li>C++20</li><li>threads</li><li>coroutines</li></ul>
-              <p class="prow__kw mono"><span class="muted">// </span>executor · task scheduler · worker thread pool · concurrency</p>
-            </div>
-            <div class="prow__body">
-              <p class="prow__desc">A tokio-style async runtime written in modern C++, with an executor, a task scheduler and a worker thread pool. Built to learn concurrency properly, from the ground up.</p>
-            </div>
-          </article>
-
-          <article class="prow" data-tags="ai backend">
-            <span class="prow__node" aria-hidden="true"></span>
-            <div class="prow__id">
-              <div class="prow__meta mono"><span class="prow__path">~/projects/<strong>job-alert-agent</strong></span><span class="badge badge--done mono">complete</span></div>
-              <h3 class="prow__name">
-              <span class="pname pname--off" tabindex="0">
-                <span class="pname__text">job-alert-agent</span><span class="pname__icon" aria-hidden="true">⊘</span>
-                <span class="peek mono"><span class="peek__text">// private: won't be published to GitHub</span></span>
-              </span>
-              </h3>
-              <p class="prow__sub">Job alert agent</p>
-              <ul class="tags mono"><li>Python</li><li>Gemini API</li><li>SQLite</li><li>rich</li></ul>
-              <p class="prow__kw mono"><span class="muted">// </span>IMAP · rule-based filters · LLM fit scoring · keyword fallback · de-duplication · terminal dashboard</p>
-            </div>
-            <div class="prow__body">
-              <p class="prow__desc">Reads job-alert emails over IMAP, filters by location, seniority and experience, scores each job's fit with Gemini (with a keyword fallback), de-duplicates in SQLite, and shows a live terminal dashboard.</p>
-              <p class="prow__note mono"><span class="muted">note:</span> complete, kept private. It won't be published to GitHub.</p>
-            </div>
-          </article>
-        </div>
-
-        <p class="next mono reveal">
-          <span class="muted">$ cat ROADMAP.md</span><br />
-          <span class="accent">next →</span> an eBPF tracing agent: describe what you want to trace in plain English; an agent writes and loads the eBPF program, reads the output, and iterates.
-        </p>
       </div>
+      <p class="container next mono">
+        <span class="muted">$ cat ROADMAP.md</span><br />
+        <span class="accent">next →</span> an eBPF tracing agent: describe what you want to trace in plain English; an agent writes and loads the eBPF program, reads the output, and iterates.
+      </p>
     </section>
 
     <!-- ========== ACADEMICS (LaTeX paper style) ========== -->

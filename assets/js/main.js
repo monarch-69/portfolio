@@ -183,15 +183,6 @@
   const y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
 
-  /* ---------- profile photo fallback ---------- */
-  const img = document.getElementById("profile-img");
-  const photo = document.querySelector(".photo");
-  if (img && photo) {
-    const empty = () => photo.classList.add("photo--empty");
-    if (img.complete && img.naturalWidth === 0) empty();
-    img.addEventListener("error", empty);
-  }
-
   /* ---------- mobile nav ---------- */
   const toggle = document.querySelector(".nav__toggle");
   const links = document.querySelector(".nav__links");
@@ -297,63 +288,6 @@
     reveals.forEach((el) => el.classList.add("is-visible"));
   }
 
-  /* ---------- projects timeline: alternate sides, filters, hover focus ---------- */
-  const ptl = document.querySelector(".ptl");
-  const prows = ptl ? [...ptl.querySelectorAll(".prow")] : [];
-
-  // every second *visible* row goes on the other side
-  function layoutRows() {
-    let i = 0;
-    prows.forEach((row) => {
-      if (row.classList.contains("is-hidden")) return;
-      row.classList.toggle("is-flip", i % 2 === 1);
-      i++;
-    });
-  }
-  layoutRows();
-
-  const filters = document.querySelectorAll(".filter");
-  filters.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      filters.forEach((b) => b.classList.toggle("is-active", b === btn));
-      const f = btn.dataset.filter;
-      prows.forEach((row) => {
-        const tags = (row.dataset.tags || "").split(" ");
-        row.classList.toggle("is-hidden", !(f === "all" || tags.includes(f)));
-      });
-      layoutRows();
-      requestTick();
-    });
-  });
-
-  // hover focus: the hovered row eases forward and the rest fade back.
-  // Small delays keep it calm when the cursor passes between rows.
-  if (ptl && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    let enterT = null, leaveT = null;
-    const clear = () => prows.forEach((r) => r.classList.remove("is-focus"));
-    prows.forEach((row) => {
-      row.addEventListener("mouseenter", () => {
-        clearTimeout(leaveT); clearTimeout(enterT);
-        enterT = setTimeout(() => {
-          clear();
-          row.classList.add("is-focus");
-          ptl.classList.add("has-focus");
-        }, 90);
-      });
-      row.addEventListener("mouseleave", () => {
-        clearTimeout(enterT);
-        leaveT = setTimeout(() => { clear(); ptl.classList.remove("has-focus"); }, 140);
-      });
-    });
-  }
-  // keyboard: focusing a project name focuses its row too
-  prows.forEach((row) => {
-    const n = row.querySelector(".pname");
-    if (!n) return;
-    n.addEventListener("focus", () => { row.classList.add("is-focus"); ptl.classList.add("has-focus"); });
-    n.addEventListener("blur", () => { row.classList.remove("is-focus"); ptl.classList.remove("has-focus"); });
-  });
-
   /* ---------- BibTeX toggle + copy ---------- */
   document.querySelectorAll(".bibtoggle").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -385,9 +319,8 @@
       const target = id === "#top" ? document.body : document.querySelector(id);
       if (!target) return;
       e.preventDefault();
-      const navH = navEl ? navEl.offsetHeight : 0;
-      const y = id === "#top" ? 0 : target.getBoundingClientRect().top + window.scrollY - navH;
-      navLockUntil = performance.now() + 1100;
+      const y = id === "#top" ? 0 : target.getBoundingClientRect().top + window.scrollY;
+      navLockUntil = performance.now() + 1800;
       setCurrent(id === "#top" ? "" : id.slice(1), true);
       window.scrollTo({ top: Math.max(0, Math.round(y)), behavior: reduceMotion ? "auto" : "smooth" });
       history.replaceState(null, "", id === "#top" ? location.pathname : id);
@@ -415,6 +348,173 @@
     }, { threshold: 0.6 });
     counters.forEach((c) => co.observe(c));
   } else counters.forEach(runCount);
+
+  /* ---------- projects: horizontal "now playing" stage ---------- */
+  const stage = (() => {
+    const sec = document.getElementById("projects");
+    if (!sec) return null;
+    const box = sec.querySelector(".stage");
+    const pin = sec.querySelector(".stage__pin");
+    const track = sec.querySelector(".track");
+    const cards = [...track.querySelectorAll(".pcard")];
+    const ghost = sec.querySelector(".stage__ghost");
+    const nodes = [...sec.querySelectorAll(".rail__node")];
+    const railFill = sec.querySelector(".rail__fill");
+    const prevBtn = sec.querySelector(".pbtn--prev"), nextBtn = sec.querySelector(".pbtn--next");
+    const pName = sec.querySelector(".player__name"), pFac = sec.querySelector(".player__fac");
+    const pCrest = sec.querySelector(".player__crest");
+    const pI = sec.querySelector(".player__i"), pN = sec.querySelector(".player__n");
+    const factionBtns = [...sec.querySelectorAll(".faction")];
+    const phone = window.matchMedia("(max-width: 760px)");
+    const STEP_VH = 70;                     // how much page scroll moves the track by one card
+    const css = getComputedStyle(document.documentElement);
+    const FACTIONS = {
+      legion:  { name: "Legion of the Kernel", word: "legion",  color: css.getPropertyValue("--amber").trim()  || "#e3b341" },
+      heralds: { name: "Heralds of the Wire",  word: "heralds", color: css.getPropertyValue("--blue").trim()   || "#79c0ff" },
+      dynasty: { name: "Dynasty of Agents",    word: "dynasty", color: css.getPropertyValue("--purple").trim() || "#d2a8ff" },
+    };
+    const pad2 = (n) => String(n).padStart(2, "0");
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+    let visible = cards.slice();
+    let active = -1, pos = 0;
+
+    function layout() {
+      visible = cards.filter((c) => !c.classList.contains("is-hidden"));
+      nodes.forEach((n) => n.classList.toggle("is-hidden", cards[+n.dataset.i].classList.contains("is-hidden")));
+      box.style.setProperty("--stage-h", phone.matches ? "auto" : `calc(100vh + ${(visible.length - 1) * STEP_VH}vh)`);
+      pN.textContent = pad2(visible.length);
+      active = -1;
+      update();
+    }
+
+    // 0..1 through the stage
+    function progress() {
+      if (phone.matches) {
+        const max = track.scrollWidth - track.clientWidth;
+        return max > 0 ? track.scrollLeft / max : 0;
+      }
+      const r = box.getBoundingClientRect();
+      const total = r.height - window.innerHeight;
+      return total > 0 ? clamp(-r.top / total, 0, 1) : 0;
+    }
+
+    function update() {
+      const n = visible.length;
+      if (!n) return;
+      const p = progress();
+      pos = p * (n - 1);
+      const first = visible[0];
+      const step = first.offsetWidth + parseFloat(getComputedStyle(track).columnGap || 0);
+      if (!phone.matches) track.style.transform = `translate3d(${(-pos * step).toFixed(1)}px, 0, 0)`;
+      const frac = n > 1 ? pos / (n - 1) : 1;
+      track.style.setProperty("--p", frac.toFixed(4));
+      railFill.parentElement.parentElement.style.setProperty("--p", frac.toFixed(4));
+      setActive(Math.round(pos));
+
+      // parallax: the higher a layer sits in the stack, the further it slides as a card moves past centre;
+      // the faction name behind drifts slower than the cards
+      if (!reduceMotion) {
+        visible.forEach((c, k) => {
+          const d = clamp(k - pos, -2, 2);
+          c.querySelectorAll(".lay").forEach((g) => {
+            g.setAttribute("transform", `translate(${(-d * 70 * parseFloat(g.dataset.depth || 1)).toFixed(1)} 0)`);
+          });
+          const info = c.querySelector(".pcard__top");
+          if (info) info.style.translate = `${(d * 26).toFixed(1)}px 0`;
+        });
+        if (ghost) ghost.style.transform = `translateX(${((Math.round(pos) - pos) * 160).toFixed(1)}px)`;
+      }
+    }
+
+    function setActive(i) {
+      i = clamp(i, 0, visible.length - 1);
+      if (i === active) return;
+      active = i;
+      const card = visible[i];
+      cards.forEach((c) => c.classList.toggle("is-active", c === card));
+      const f = FACTIONS[card.dataset.faction];
+      pin.style.setProperty("--tint", f.color);
+      if (ghost && ghost.textContent !== f.word) {
+        ghost.classList.add("is-swapping");
+        setTimeout(() => { ghost.textContent = f.word; ghost.classList.remove("is-swapping"); }, 250);
+      }
+      pName.textContent = card.dataset.name;
+      pFac.textContent = f.name;
+      pCrest.innerHTML = card.querySelector(".pcard__crest").innerHTML;
+      pI.textContent = pad2(i + 1);
+      const ci = cards.indexOf(card);
+      nodes.forEach((n) => {
+        const k = visible.indexOf(cards[+n.dataset.i]);
+        n.classList.toggle("is-current", +n.dataset.i === ci);
+        n.classList.toggle("is-past", k > -1 && k < i);
+      });
+      prevBtn.disabled = i === 0;
+      nextBtn.disabled = i === visible.length - 1;
+    }
+
+    // scroll the page (or the strip on phones) so card i is in the middle
+    function goTo(i, smooth = true) {
+      i = clamp(i, 0, visible.length - 1);
+      const behavior = smooth && !reduceMotion ? "smooth" : "auto";
+      if (phone.matches) {
+        const c = visible[i];
+        track.scrollTo({ left: c.offsetLeft - (track.clientWidth - c.offsetWidth) / 2, behavior });
+        return;
+      }
+      const top = box.getBoundingClientRect().top + window.scrollY;
+      const total = box.offsetHeight - window.innerHeight;
+      const frac = visible.length > 1 ? i / (visible.length - 1) : 0;
+      window.scrollTo({ top: Math.round(top + total * frac), behavior });
+    }
+
+    prevBtn.addEventListener("click", () => goTo(active - 1));
+    nextBtn.addEventListener("click", () => goTo(active + 1));
+    nodes.forEach((n) => n.addEventListener("click", () => goTo(visible.indexOf(cards[+n.dataset.i]))));
+    cards.forEach((c) => c.addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
+      const k = visible.indexOf(c);
+      if (k !== active) goTo(k);
+    }));
+
+    // arrow keys move between projects while the stage is on screen
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      if (/input|textarea|select/i.test(document.activeElement.tagName)) return;
+      const r = (phone.matches ? track : box).getBoundingClientRect();
+      if (r.top > window.innerHeight * 0.5 || r.bottom < window.innerHeight * 0.5) return;
+      e.preventDefault();
+      goTo(active + (e.key === "ArrowRight" ? 1 : -1));
+    });
+
+    // factions: show only that faction's projects
+    factionBtns.forEach((btn) => btn.addEventListener("click", () => {
+      factionBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+      const f = btn.dataset.filter;
+      cards.forEach((c) => c.classList.toggle("is-hidden", !(f === "all" || c.dataset.tags.split(" ").includes(f))));
+      layout();
+      goTo(0, false);
+    }));
+
+    // when scrolling stops between two cards, settle on the nearest one
+    let settleT = null;
+    function settle() {
+      clearTimeout(settleT);
+      if (phone.matches || reduceMotion || performance.now() < navLockUntil) return;
+      settleT = setTimeout(() => {
+        if (performance.now() < navLockUntil) return;   // a nav jump is passing through: leave it alone
+        const r = box.getBoundingClientRect();
+        if (r.top > 0 || r.bottom < window.innerHeight) return;      // only while pinned
+        if (Math.abs(pos - Math.round(pos)) > 0.03) goTo(Math.round(pos));
+      }, 220);
+    }
+
+    track.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
+    phone.addEventListener ? phone.addEventListener("change", layout) : phone.addListener(layout);
+    window.addEventListener("resize", () => { layout(); });
+    layout();
+    return { update, settle };
+  })();
 
   /* ---------- scroll engine: parallax + experience git graph ---------- */
   const layers = [...document.querySelectorAll("[data-speed], .watermark")].map((el) => ({
@@ -456,31 +556,8 @@
       for (const n of gnodes) n.classList.toggle("is-on", reduceMotion || n.offsetTop + 18 <= reach);
     }
 
-    // projects timeline: same idea, the rail fills and each project slides in when reached
-    if (ptl) {
-      const r = ptl.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (vh * 0.8 - r.top) / r.height));
-      ptl.style.setProperty("--p", p.toFixed(4));
-      const reach = p * r.height;
-      for (const row of prows) row.classList.toggle("is-on", reduceMotion || row.offsetTop + 30 <= reach);
-    }
-
-    // projects parallax: in each row the name side drifts slower and the card
-    // slightly faster than the page, so the two sides separate as they pass.
-    // Uses the `translate` property, so it stacks with the reveal/hover transforms.
-    if (ptl && !reduceMotion) {
-      const on = desktop.matches;
-      for (const row of prows) {
-        const idEl = row.querySelector(".prow__id"), body = row.querySelector(".prow__body");
-        if (!on) { idEl.style.translate = body.style.translate = ""; continue; }
-        const r = row.getBoundingClientRect();
-        if (r.bottom < -150 || r.top > vh + 150) continue;
-        const d = r.top + r.height / 2 - vh / 2;              // distance from screen centre
-        const clamp = (v) => Math.max(-70, Math.min(70, v));
-        idEl.style.translate = `0 ${clamp(d * -0.08).toFixed(1)}px`;
-        body.style.translate = `0 ${clamp(d * 0.05).toFixed(1)}px`;
-      }
-    }
+    if (stage) { stage.update(); stage.settle(); }
+    if (navEl) navEl.classList.toggle("is-scrolled", window.scrollY > 10);
   }
 
   let ticking = false;
@@ -494,145 +571,17 @@
   window.addEventListener("resize", requestTick);
   onScroll();
 
-  /* ---------- 3D tilt on the photo (mouse only) ---------- */
-  const tilt = document.querySelector("[data-tilt] .photo__frame");
-  if (tilt && !reduceMotion && window.matchMedia("(hover: hover)").matches) {
-    const host = tilt.parentElement;
-    host.style.perspective = "900px";
-    host.addEventListener("mousemove", (e) => {
-      const r = tilt.getBoundingClientRect();
+  /* ---------- hero: the photo follows the mouse a little (depth) ---------- */
+  const heroEl = document.querySelector(".hero");
+  const heroImg = heroEl && heroEl.querySelector(".hero__photo img");
+  if (heroImg && !reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    heroImg.style.transition = "translate .8s cubic-bezier(.2, .8, .2, 1)";
+    heroEl.addEventListener("mousemove", (e) => {
+      const r = heroEl.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5;
       const y = (e.clientY - r.top) / r.height - 0.5;
-      tilt.style.transform = `rotateY(${(x * 10).toFixed(2)}deg) rotateX(${(-y * 10).toFixed(2)}deg)`;
+      heroImg.style.translate = `${(x * 12).toFixed(1)}px ${(y * 6).toFixed(1)}px`;
     });
-    host.addEventListener("mouseleave", () => (tilt.style.transform = ""));
-  }
-
-  /* ---------- typed terminal intro ---------- */
-  const term = document.getElementById("term");
-  const script = [
-    { cmd: "whoami" },
-    { out: '<span class="o">ritesh tiwari · software engineer · mumbai, in</span>' },
-    { cmd: "cat focus.txt" },
-    { out: '<span class="k">systems</span><span class="o">C++, Rust, kernels, hypervisors</span>' },
-    { out: '<span class="k">backend</span><span class="o">Python, FastAPI, Kafka, PostgreSQL</span>' },
-    { out: '<span class="k">agents</span><span class="o">LangGraph, RAG, eval harnesses</span>' },
-    { cmd: "./status --open-to-work" },
-    { out: '<span class="s">true</span> <span class="o">// India or remote</span>' },
-  ];
-
-  const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
-  const PROMPT = '<span class="p">$</span> ';
-
-  function renderStatic() {
-    term.innerHTML =
-      script.map((l) => (l.cmd ? PROMPT + esc(l.cmd) : l.out)).join("\n") +
-      "\n" + PROMPT + '<span class="cursor"></span>';
-  }
-
-  // Reserve the terminal's final height up front, so the page below
-  // doesn't jump while it types (that would break nav-click scrolling).
-  function reserveTermHeight() {
-    const ghost = term.cloneNode(false);
-    ghost.removeAttribute("id");
-    ghost.innerHTML =
-      script.map((l) => (l.cmd ? PROMPT + esc(l.cmd) : l.out)).join("\n") + "\n" + PROMPT + " ";
-    Object.assign(ghost.style, { position: "absolute", visibility: "hidden", width: term.clientWidth + "px", minHeight: "0" });
-    term.parentElement.appendChild(ghost);
-    term.style.minHeight = ghost.offsetHeight + "px";
-    ghost.remove();
-  }
-
-  if (term) {
-    reserveTermHeight();
-    window.addEventListener("resize", reserveTermHeight);
-    if (reduceMotion) {
-      renderStatic();
-    } else {
-      let html = "";
-      let i = 0;
-      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-      const draw = (extra = "") => (term.innerHTML = html + extra + '<span class="cursor"></span>');
-
-      (async function run() {
-        await window.__bootDone;
-        await sleep(250);
-        for (; i < script.length; i++) {
-          const line = script[i];
-          if (line.cmd) {
-            html += PROMPT;
-            for (const ch of line.cmd) {
-              html += esc(ch);
-              draw();
-              await sleep(45 + Math.random() * 55);
-            }
-            html += "\n";
-            draw();
-            await sleep(260);
-          } else {
-            html += line.out + "\n";
-            draw();
-            await sleep(120);
-          }
-        }
-        html += PROMPT;
-        draw();
-      })();
-    }
-  }
-
-  /* ---------- hex "memory dump" rain in the hero ---------- */
-  const canvas = document.getElementById("hexrain");
-  if (canvas && !reduceMotion) {
-    const ctx = canvas.getContext("2d");
-    const HEX = "0123456789abcdef";
-    const FONT = 13;
-    let cols = [], w = 0, h = 0, dpr = 1, running = true;
-
-    function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = canvas.clientWidth;
-      h = canvas.clientHeight;
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const colW = FONT * 2.4;
-      const n = Math.ceil(w / colW);
-      cols = Array.from({ length: n }, (_, k) => ({
-        x: k * colW,
-        y: Math.random() * h,
-        speed: 0.25 + Math.random() * 0.6,
-        amber: Math.random() < 0.18,
-      }));
-    }
-
-    const byte = () => HEX[(Math.random() * 16) | 0] + HEX[(Math.random() * 16) | 0];
-
-    function frame() {
-      if (!running) return;
-      ctx.fillStyle = "rgba(24,24,24,0.16)";
-      ctx.fillRect(0, 0, w, h);
-      ctx.font = `${FONT}px "JetBrains Mono", monospace`;
-      for (const c of cols) {
-        ctx.fillStyle = c.amber ? "rgba(227,179,65,0.22)" : "rgba(126,231,135,0.16)";
-        ctx.fillText(byte(), c.x, c.y);
-        c.y += FONT * c.speed;
-        if (c.y > h + FONT) c.y = -Math.random() * 200;
-      }
-      setTimeout(() => requestAnimationFrame(frame), 70);
-    }
-
-    // pause the animation when the hero is off-screen (saves battery)
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(([en]) => {
-        const was = running;
-        running = en.isIntersecting;
-        if (running && !was) frame();
-      }).observe(canvas);
-    }
-
-    window.addEventListener("resize", resize);
-    resize();
-    frame();
+    heroEl.addEventListener("mouseleave", () => (heroImg.style.translate = ""));
   }
 })();
