@@ -104,7 +104,7 @@ code {
 /* =========================================================
    NAV
    ========================================================= */
-.nav { position: fixed; top: 12px; left: 0; right: 0; z-index: 50; pointer-events: none; }
+.nav { position: fixed; top: 12px; left: 0; right: 0; z-index: 50; pointer-events: none; transition: top .55s cubic-bezier(.2, .8, .2, 1); }
 .nav__inner {
   pointer-events: auto; position: relative;
   width: min(1240px, calc(100% - 32px)); margin: 0 auto; padding: 0 16px 0 22px;
@@ -112,9 +112,16 @@ code {
   background: #141414;
   border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 14px;
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  transition: background .4s ease, border-color .4s ease;
+  transition: width .55s cubic-bezier(.2, .8, .2, 1), border-radius .55s cubic-bezier(.2, .8, .2, 1),
+              padding .55s cubic-bezier(.2, .8, .2, 1), border-color .4s ease;
 }
-.nav.is-scrolled .nav__inner { border-color: rgba(255, 255, 255, 0.09); }
+.nav.is-scrolled { top: 0; }
+.nav.is-scrolled .nav__inner {
+  width: 100%; border-radius: 0; border-color: transparent transparent rgba(255, 255, 255, 0.08);
+  /* keep the brand and links where they were while the bar grows to the edges */
+  padding-left: max(22px, calc((100% - 1240px) / 2 + 22px));
+  padding-right: max(16px, calc((100% - 1240px) / 2 + 16px));
+}
 .nav__brand { font-family: var(--mono); font-size: 0.95rem; color: var(--text); }
 .nav__brand:hover { text-decoration: none; }
 .prompt-user, .prompt-host { color: var(--green); }
@@ -469,6 +476,7 @@ code {
    PROJECTS: horizontal "now playing" stage
    ========================================================= */
 @property --tint { syntax: "<color>"; inherits: true; initial-value: #e3b341; }
+@property --lift { syntax: "<length>"; inherits: false; initial-value: 0px; }
 
 .section--stage { padding: 0; border-top: 1px solid var(--border); min-height: 0; }
 .stage { position: relative; height: var(--stage-h, 400vh); }
@@ -547,16 +555,18 @@ code {
     linear-gradient(180deg, #262626 0%, #1b1b1b 55%, #121212 100%);
   border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px;
   overflow: hidden; cursor: pointer;
-  transform: scale(0.84); filter: saturate(0.35) brightness(0.42);
+  /* --s, --b, --sat, --ry are set every frame from the card's distance to the centre */
+  --s: 0.84; --b: 0.42; --sat: 0.35; --ry: 0deg;
+  transform: perspective(1800px) translateY(var(--lift)) rotateY(var(--ry)) scale(var(--s));
+  filter: saturate(var(--sat)) brightness(var(--b));
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-  transition: transform .9s cubic-bezier(.34, 1.3, .64, 1), filter .8s ease, box-shadow .9s ease, border-color .6s ease;
+  transition: --lift .6s cubic-bezier(.2, .8, .2, 1), box-shadow .9s ease, border-color .6s ease;
 }
 .pcard[data-faction="heralds"] { --fc: var(--blue); }
 .pcard[data-faction="dynasty"] { --fc: var(--purple); }
 .pcard.is-hidden { display: none; }
 .pcard.is-active {
   cursor: default;
-  transform: scale(1); filter: none;
   border-color: rgba(255, 255, 255, 0.14);
   box-shadow: 0 40px 90px rgba(0, 0, 0, 0.55);
 }
@@ -566,9 +576,9 @@ code {
   background-size: 260% 100%; background-position: 130% 0;
   transition: background-position 1.4s cubic-bezier(.22, .61, .36, 1);
 }
-.pcard.is-active:hover { transform: translateY(-6px) scale(1.01); }
+.pcard.is-active:hover { --lift: -8px; }
 .pcard.is-active:hover::after { background-position: -30% 0; }
-.track:has(.pcard.is-active:hover) .pcard:not(.is-active) { filter: saturate(0.2) brightness(0.25); }
+
 
 /* card layout: headline + role on top, the exploded stack in the middle, status + button at the bottom */
 .pcard__top { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; padding: 26px 30px 0; }
@@ -593,6 +603,11 @@ code {
 .iso .seams line { stroke: rgba(235, 235, 235, 0.16); stroke-width: 0.8; }
 .iso .slab--planned .f-t, .iso .slab--planned .f-l, .iso .slab--planned .f-r { stroke-dasharray: 4 4; fill: transparent; stroke: rgba(235, 235, 235, 0.35); }
 .iso .slab--planned .seams { display: none; }
+.iso .face-ic { opacity: 0.6; }
+.iso .face-ic.face-ic--g { color: #e6e6e6; }
+.iso .c-ic { opacity: 0.95; }
+.iso .c-ic--g { color: #cfcfcf; }
+.li-ic { width: 14px; height: 14px; vertical-align: -2px; margin-right: 6px; }
 
 /* the stack builds from the bottom up when the card becomes active; collapsed otherwise */
 .iso .slab {
@@ -678,7 +693,7 @@ code {
   opacity: 0; pointer-events: none; transition: opacity .2s ease;
 }
 .rail__node:hover .rail__tip, .rail__node:focus-visible .rail__tip { opacity: 1; }
-.section--stage > .next { margin-top: 24px; margin-bottom: 48px; }
+.section--stage > .next { margin: 24px auto 48px; width: calc(100% - 48px); max-width: calc(var(--maxw) - 48px); }
 /* project name → GitHub link */
 .pname { display: inline-block; color: #f2f2f2; text-decoration: none; cursor: pointer; }
 .pname:hover, .pname:focus-visible { text-decoration: none; }
@@ -931,8 +946,7 @@ html.is-booting, html.is-booting body { overflow: hidden; }
   .track { --cw: 86vw; --gap: 14px; width: auto; overflow-x: auto; scroll-snap-type: x mandatory; padding: 18px 7vw 22px; transform: none !important; scrollbar-width: none; }
   .track::-webkit-scrollbar { display: none; }
   .track__line { display: none; }
-  .pcard { height: auto; scroll-snap-align: center; transform: scale(0.94); }
-  .pcard.is-active { transform: none; }
+  .pcard { height: auto; scroll-snap-align: center; }
   .pcard__top { flex-direction: column; gap: 10px; padding: 20px 18px 0; }
   .pcard__role { text-align: left; }
   .pcard__role2 { justify-content: flex-start; }

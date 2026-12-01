@@ -386,6 +386,7 @@
       pN.textContent = pad2(visible.length);
       active = -1;
       update();
+      cur = target; render();
     }
 
     // 0..1 through the stage
@@ -399,32 +400,53 @@
       return total > 0 ? clamp(-r.top / total, 0, 1) : 0;
     }
 
+    // The track glides toward the scroll position (eased each frame) instead of jumping with it,
+    // and every card's size, brightness and turn follow its distance from the centre continuously.
+    let target = 0, cur = 0, raf = 0;
     function update() {
       const n = visible.length;
       if (!n) return;
-      const p = progress();
-      pos = p * (n - 1);
-      const first = visible[0];
-      const step = first.offsetWidth + parseFloat(getComputedStyle(track).columnGap || 0);
-      if (!phone.matches) track.style.transform = `translate3d(${(-pos * step).toFixed(1)}px, 0, 0)`;
+      target = progress() * (n - 1);
+      if (reduceMotion || phone.matches) { cur = target; render(); return; }
+      if (!raf) raf = requestAnimationFrame(loop);
+    }
+    function loop() {
+      raf = 0;
+      cur += (target - cur) * 0.1;
+      if (Math.abs(target - cur) < 0.0005) cur = target;
+      render();
+      if (cur !== target) raf = requestAnimationFrame(loop);
+    }
+
+    function render() {
+      const n = visible.length;
+      if (!n) return;
+      pos = cur;
+      const step = visible[0].offsetWidth + parseFloat(getComputedStyle(track).columnGap || 0);
+      if (!phone.matches) track.style.transform = `translate3d(${(-pos * step).toFixed(2)}px, 0, 0)`;
       const frac = n > 1 ? pos / (n - 1) : 1;
       track.style.setProperty("--p", frac.toFixed(4));
       railFill.parentElement.parentElement.style.setProperty("--p", frac.toFixed(4));
       setActive(Math.round(pos));
 
-      // parallax: the higher a layer sits in the stack, the further it slides as a card moves past centre;
-      // the faction name behind drifts slower than the cards
-      if (!reduceMotion) {
-        visible.forEach((c, k) => {
-          const d = clamp(k - pos, -2, 2);
-          c.querySelectorAll(".lay").forEach((g) => {
-            g.setAttribute("transform", `translate(${(-d * 70 * parseFloat(g.dataset.depth || 1)).toFixed(1)} 0)`);
-          });
-          const info = c.querySelector(".pcard__top");
-          if (info) info.style.translate = `${(d * 26).toFixed(1)}px 0`;
+      visible.forEach((c, k) => {
+        const d = clamp(k - pos, -2, 2);
+        const a = Math.min(Math.abs(d), 1);
+        const ease = a * a * (3 - 2 * a);                  // smoothstep: gentle near the centre
+        c.style.setProperty("--s", (1 - 0.16 * ease).toFixed(4));
+        c.style.setProperty("--b", (1 - 0.58 * ease).toFixed(4));
+        c.style.setProperty("--sat", (1 - 0.65 * ease).toFixed(4));
+        c.style.setProperty("--ry", reduceMotion || phone.matches ? "0deg" : `${(-d * 9).toFixed(2)}deg`);
+        if (reduceMotion) return;
+        // parallax inside the card: higher layers of the stack slide further, the text drifts the other way
+        c.querySelectorAll(".lay").forEach((g) => {
+          g.setAttribute("transform", `translate(${(-d * 90 * parseFloat(g.dataset.depth || 1)).toFixed(1)} ${(Math.abs(d) * 10 * parseFloat(g.dataset.depth || 1)).toFixed(1)})`);
         });
-        if (ghost) ghost.style.transform = `translateX(${((Math.round(pos) - pos) * 160).toFixed(1)}px)`;
-      }
+        const top = c.querySelector(".pcard__top"), bottom = c.querySelector(".pcard__bottom");
+        if (top) top.style.translate = `${(d * 60).toFixed(1)}px 0`;
+        if (bottom) bottom.style.translate = `${(d * 30).toFixed(1)}px 0`;
+      });
+      if (ghost && !reduceMotion) ghost.style.transform = `translateX(${((Math.round(pos) - pos) * 220).toFixed(1)}px)`;
     }
 
     function setActive(i) {
@@ -494,6 +516,7 @@
       cards.forEach((c) => c.classList.toggle("is-hidden", !(f === "all" || c.dataset.tags.split(" ").includes(f))));
       layout();
       goTo(0, false);
+      cur = target = 0; render();
     }));
 
     // when scrolling stops between two cards, settle on the nearest one
@@ -505,7 +528,7 @@
         if (performance.now() < navLockUntil) return;   // a nav jump is passing through: leave it alone
         const r = box.getBoundingClientRect();
         if (r.top > 0 || r.bottom < window.innerHeight) return;      // only while pinned
-        if (Math.abs(pos - Math.round(pos)) > 0.03) goTo(Math.round(pos));
+        if (Math.abs(target - Math.round(target)) > 0.03) goTo(Math.round(target));
       }, 220);
     }
 
