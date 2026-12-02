@@ -594,17 +594,19 @@
   window.addEventListener("resize", requestTick);
   onScroll();
 
-  /* ---------- hero: the photo follows the mouse a little (depth) ---------- */
+  /* ---------- hero: the album art appears after the intro, then tilts a little with the mouse ---------- */
   const heroEl = document.querySelector(".hero");
-  const heroImg = heroEl && heroEl.querySelector(".hero__photo img");
-  if (heroImg && !reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    heroImg.style.transition = "translate .8s cubic-bezier(.2, .8, .2, 1)";
-    heroEl.addEventListener("mousemove", (e) => {
-      const r = heroEl.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      heroImg.style.translate = `${(x * 12).toFixed(1)}px ${(y * 6).toFixed(1)}px`;
-    });
-    heroEl.addEventListener("mouseleave", () => (heroImg.style.translate = ""));
+  if (heroEl) {
+    Promise.resolve(window.__bootDone).then(() => requestAnimationFrame(() => heroEl.classList.add("is-in")));
+    const art = heroEl.querySelector(".hero__art img");
+    if (art && !reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      heroEl.addEventListener("mousemove", (e) => {
+        const r = heroEl.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        art.style.translate = `${(x * -10).toFixed(1)}px ${(y * -8).toFixed(1)}px`;
+      });
+      heroEl.addEventListener("mouseleave", () => (art.style.translate = ""));
+    }
   }
 })();
