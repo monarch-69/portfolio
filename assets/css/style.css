@@ -24,8 +24,8 @@
   --red: #ff7b72;
 
   /* academic "paper" palette: warm dark, like a dimmed printed page */
-  --paper: #1f1d1a;
-  --paper-edge: #2c2924;
+  --paper: #181818;
+  --paper-edge: #2a2a2a;
   --ink: #e9e4d8;
   --ink-dim: #b8b1a2;
   --ink-rule: #6d665a;
@@ -478,7 +478,10 @@ code {
 @property --tint { syntax: "<color>"; inherits: true; initial-value: #e3b341; }
 @property --lift { syntax: "<length>"; inherits: false; initial-value: 0px; }
 
-.section--stage { padding: 0; border-top: 1px solid var(--border); min-height: 0; }
+/* the whole projects section uses Ubuntu (and Ubuntu Mono for the code-style bits) */
+.section--stage, .section--stage .pname__text, .section--stage button { font-family: "Ubuntu", var(--sans); }
+.section--stage .mono, .section--stage .section__title, .section--stage .tags, .section--stage .next { font-family: "Ubuntu Mono", var(--mono); }
+.section--stage { padding: 0; border-top: 1px solid var(--border); min-height: 0; background: #2b2b2b; }
 .stage { position: relative; height: var(--stage-h, 400vh); }
 .stage__pin {
   --tint: var(--amber);
@@ -491,12 +494,7 @@ code {
 /* the soft grey backdrop, tinted by the active project's faction */
 .stage__bg {
   position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background:
-    radial-gradient(85% 70% at 50% 46%, #2e2e2e 0%, #262626 34%, #1e1e1e 64%, #181818 100%);
-}
-.stage__bg::after {
-  content: ""; position: absolute; inset: 0;
-  background: radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.35));
+  background: linear-gradient(180deg, #535353 0%, #4a4a4a 30%, #414141 62%, #383838 84%, #2b2b2b 100%);
 }
 .stage__ghost {               /* huge faction name behind the cards, moves slower (parallax) */
   position: absolute; left: 50%; top: 50%; z-index: 0;
@@ -513,7 +511,7 @@ code {
 
 /* faction filters */
 .factions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 0.72rem; }
-.factions__label { margin-right: 4px; }
+.factions__label { margin-right: 4px; color: #c4c4c4; }
 .faction {
   --fc: var(--green);
   display: inline-flex; align-items: center; gap: 7px;
@@ -550,9 +548,7 @@ code {
   position: relative; z-index: 1;
   flex: 0 0 var(--cw); height: var(--ch);
   display: flex; flex-direction: column;
-  background:
-    radial-gradient(70% 60% at 50% 55%, rgba(255, 255, 255, 0.045), transparent 70%),
-    linear-gradient(180deg, #262626 0%, #1b1b1b 55%, #121212 100%);
+  background: #181818;
   border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px;
   overflow: hidden; cursor: pointer;
   /* --s, --b, --sat, --ry are set every frame from the card's distance to the centre */
@@ -568,27 +564,19 @@ code {
 .pcard.is-active {
   cursor: default;
   border-color: rgba(255, 255, 255, 0.14);
-  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
 }
-.pcard::after {                 /* light sweep when you hover the active card */
-  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3;
-  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.05) 50%, transparent 62%);
-  background-size: 260% 100%; background-position: 130% 0;
-  transition: background-position 1.4s cubic-bezier(.22, .61, .36, 1);
-}
-.pcard.is-active:hover { --lift: -8px; }
-.pcard.is-active:hover::after { background-position: -30% 0; }
 
 
 /* card layout: headline + role on top, the exploded stack in the middle, status + button at the bottom */
 .pcard__top { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; padding: 26px 30px 0; }
 .pcard__intro { max-width: 30ch; }
-.pcard__headline { margin: 0; font-family: "Google Sans Flex", var(--sans); font-size: clamp(1.05rem, 1.55vw, 1.32rem); font-weight: 600; line-height: 1.3; color: #f2f2f2; }
+.pcard__headline { margin: 0; font-family: "Ubuntu", var(--sans); font-size: clamp(1.05rem, 1.55vw, 1.32rem); font-weight: 600; line-height: 1.3; color: #f2f2f2; }
 .pcard__headline .pname__text { font-size: inherit; padding-bottom: 1px; }
 .pcard__headline .pname__icon { display: none; }
-.pcard__headline2 { margin: 2px 0 0; font-family: "Google Sans Flex", var(--sans); font-size: clamp(1.05rem, 1.55vw, 1.32rem); font-weight: 500; line-height: 1.3; color: #8d8d8d; }
+.pcard__headline2 { margin: 2px 0 0; font-family: "Ubuntu", var(--sans); font-size: clamp(1.05rem, 1.55vw, 1.32rem); font-weight: 500; line-height: 1.3; color: #8d8d8d; }
 .pcard__role { text-align: right; flex: 0 0 auto; }
-.pcard__role1 { margin: 0; font-family: "Google Sans Flex", var(--sans); font-size: 1rem; font-weight: 600; color: #f2f2f2; }
+.pcard__role1 { margin: 0; font-family: "Ubuntu", var(--sans); font-size: 1rem; font-weight: 600; color: #f2f2f2; }
 .pcard__role2 { margin: 4px 0 0; display: flex; align-items: center; justify-content: flex-end; gap: 7px; font-size: 0.7rem; color: #9a9a9a; }
 .pcard__crest { display: inline-flex; color: var(--fc); }
 .pcard__crest svg { width: 13px; height: 15px; }
@@ -616,15 +604,34 @@ code {
   transition-delay: calc(var(--i) * 0.11s);
 }
 .pcard.is-active .iso .slab { transform: none; opacity: 1; }
-.pcard.is-active:hover .iso .slab { transform: translateY(calc(var(--i) * -5px)); transition-delay: 0s; }
+
+/* hover the card: the whole stack lifts apart a little and brightens, layer by layer from the bottom */
+.iso .f-t, .iso .f-l, .iso .f-r, .iso .seams line, .iso .face-ic { transition: fill .5s ease, stroke .5s ease, opacity .5s ease; }
+.iso .lay { transition: opacity .45s ease; }
+.pcard.is-active:hover .iso .slab { transform: translateY(calc(var(--i) * -9px)); transition-delay: calc(var(--i) * 0.05s); }
+.pcard.is-active:hover .iso .f-t { fill: rgba(255, 255, 255, 0.065); stroke: rgba(255, 255, 255, 0.85); }
+.pcard.is-active:hover .iso .f-l, .pcard.is-active:hover .iso .f-r { stroke: rgba(255, 255, 255, 0.7); }
+.pcard.is-active:hover .iso .face-ic { opacity: 0.85; }
+
+/* hover one layer (its slab or its label): it rises and lights up, the rest of the stack dims */
+.pcard.is-active .iso .lay { cursor: default; }
+.pcard.is-active .iso:has(.lay:hover) .lay:not(:hover) { opacity: 0.22; }
+.pcard.is-active .iso .lay:hover .slab { transform: translateY(calc(var(--i) * -9px - 14px)); transition-delay: 0s; }
+.pcard.is-active .iso .lay:hover .f-t { fill: rgba(255, 255, 255, 0.11); stroke: #ffffff; }
+.pcard.is-active .iso .lay:hover .f-l, .pcard.is-active .iso .lay:hover .f-r { stroke: #ffffff; fill: rgba(255, 255, 255, 0.05); }
+.pcard.is-active .iso .lay:hover .seams line { stroke: rgba(255, 255, 255, 0.35); }
+.pcard.is-active .iso .lay:hover .face-ic { opacity: 1; }
+.pcard.is-active .iso .lay:hover .lead { stroke: #ffffff; }
+.pcard.is-active .iso .lay:hover .dot { r: 4.5; }
+.pcard.is-active .iso .lay:hover .c-desc { fill: #d4d4d4; }
 
 .iso .callout { opacity: 0; transition: opacity .5s ease; }
 .iso .lead { fill: none; stroke: rgba(235, 235, 235, 0.42); stroke-width: 1; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .8s ease; }
 .iso .dot { fill: #f2f2f2; }
-.iso .c-title { fill: #f2f2f2; font: 600 15px "Google Sans Flex", "IBM Plex Sans", sans-serif; letter-spacing: 0.08em; }
-.iso .c-desc { fill: #b0b0b0; font: 13.5px "Google Sans Flex", "IBM Plex Sans", sans-serif; }
+.iso .c-title { fill: #f2f2f2; font: 600 15px "Ubuntu", "IBM Plex Sans", sans-serif; letter-spacing: 0.08em; }
+.iso .c-desc { fill: #b0b0b0; font: 13.5px "Ubuntu", "IBM Plex Sans", sans-serif; }
 .iso .c-desc--2 { fill: #7c7c7c; }
-.iso .c-soon { fill: #8a8a8a; font: 13px "JetBrains Mono", monospace; letter-spacing: 0.04em; }
+.iso .c-soon { fill: #8a8a8a; font: 13px "Ubuntu Mono", "JetBrains Mono", monospace; letter-spacing: 0.04em; }
 .pcard.is-active .iso .callout { opacity: 1; transition-delay: calc(0.45s + var(--i) * 0.11s); }
 .pcard.is-active .iso .lead { stroke-dashoffset: 0; transition-delay: calc(0.4s + var(--i) * 0.11s); }
 
@@ -638,7 +645,7 @@ code {
 .pcard__no { font-size: 0.7rem; color: #6f6f6f; letter-spacing: 0.1em; }
 .pcard__btn {
   flex: 0 0 auto;
-  font-family: "Google Sans Flex", var(--sans); font-size: 0.86rem; color: #f2f2f2;
+  font-family: "Ubuntu", var(--sans); font-size: 0.86rem; color: #f2f2f2;
   border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 3px; padding: 9px 18px;
   transition: background .3s ease, color .3s ease, border-color .3s ease;
 }
@@ -798,6 +805,7 @@ html.is-booting, html.is-booting body { overflow: hidden; }
 /* =========================================================
    ACADEMICS: LaTeX article look
    ========================================================= */
+.section--paper { background: linear-gradient(180deg, #535353 0%, #4a4a4a 30%, #414141 62%, #383838 84%, #2b2b2b 100%); }
 .paper {
   position: relative;
   max-width: 820px; margin: 0 auto;
@@ -862,7 +870,7 @@ html.is-booting, html.is-booting body { overflow: hidden; }
 .bibtex {
   position: relative;
   margin: 10px 0 0 2.4em; padding: 12px 14px;
-  background: #171614; border: 0.5px solid var(--ink-rule);
+  background: #121212; border: 0.5px solid var(--ink-rule);
   font: 0.76rem/1.6 var(--mono); color: var(--ink-dim); overflow-x: auto; text-align: left;
 }
 .bibtex code { background: none; border: 0; padding: 0; color: inherit; font-size: 1em; }
