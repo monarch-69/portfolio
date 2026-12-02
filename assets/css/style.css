@@ -587,7 +587,11 @@ code {
   transition: transform 1s cubic-bezier(.2, .8, .2, 1), opacity .6s ease;
   transition-delay: calc(var(--i) * 0.11s);
 }
-.pcard.is-active .iso .slab { transform: none; opacity: 1; }
+.pcard.is-active .iso .slab {
+  transform: none; opacity: 1;
+  /* coming back down (and the first build): slow and soft, bottom layer first */
+  transition: transform 1.6s cubic-bezier(.45, .05, .25, 1) calc(var(--i) * 0.09s), opacity .6s ease calc(var(--i) * 0.11s);
+}
 
 /* hover the card: the whole stack lifts apart a little and brightens, layer by layer from the bottom */
 .iso .f-t, .iso .f-l, .iso .f-r, .iso .seams line, .iso .face-ic { transition: fill .5s ease, stroke .5s ease, opacity .5s ease; }
@@ -596,8 +600,9 @@ code {
 .pcard.is-active:hover .iso .slab,
 .pcard.is-active:hover .iso .callout {
   transform: translateY(calc(var(--i) * -10px));
-  transition: transform 1.2s cubic-bezier(.16, 1, .3, 1), opacity .5s ease;
-  transition-delay: calc(var(--i) * 0.08s);
+  /* going up: slower still */
+  transition: transform 1.8s cubic-bezier(.45, .05, .25, 1), opacity .5s ease;
+  transition-delay: calc(var(--i) * 0.1s);
 }
 .pcard.is-active:hover .iso .f-t { fill: rgba(255, 255, 255, 0.065); stroke: rgba(255, 255, 255, 0.85); }
 .pcard.is-active:hover .iso .f-l, .pcard.is-active:hover .iso .f-r { stroke: rgba(255, 255, 255, 0.7); }
@@ -616,14 +621,18 @@ code {
 .pcard.is-active .iso .lay:hover .dot { r: 4.5; }
 .pcard.is-active .iso .lay:hover .c-desc { fill: #d4d4d4; }
 
-.iso .callout { opacity: 0; transition: opacity .5s ease, transform 1.2s cubic-bezier(.16, 1, .3, 1); }
+.iso .callout { opacity: 0; transition: opacity .5s ease, transform 1.6s cubic-bezier(.45, .05, .25, 1); }
 .iso .lead { fill: none; stroke: rgba(235, 235, 235, 0.42); stroke-width: 1; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .8s ease; }
 .iso .dot { fill: #f2f2f2; }
 .iso .c-title { fill: #f2f2f2; font: 600 15px "Ubuntu", "IBM Plex Sans", sans-serif; letter-spacing: 0.08em; }
 .iso .c-desc { fill: #b0b0b0; font: 13.5px "Ubuntu", "IBM Plex Sans", sans-serif; }
 .iso .c-desc--2 { fill: #7c7c7c; }
 .iso .c-soon { fill: #8a8a8a; font: 13px "Ubuntu Mono", "JetBrains Mono", monospace; letter-spacing: 0.04em; }
-.pcard.is-active .iso .callout { opacity: 1; transition-delay: calc(0.45s + var(--i) * 0.11s); }
+.pcard.is-active .iso .callout {
+  opacity: 1;
+  /* labels fade in after their slab, but move exactly with it on the way down */
+  transition: opacity .5s ease calc(0.45s + var(--i) * 0.11s), transform 1.6s cubic-bezier(.45, .05, .25, 1) calc(var(--i) * 0.09s);
+}
 .pcard.is-active .iso .lead { stroke-dashoffset: 0; transition-delay: calc(0.4s + var(--i) * 0.11s); }
 
 /* layer list: for screen readers on desktop, shown on phones instead of the drawing's labels */
